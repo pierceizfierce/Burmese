@@ -7,7 +7,7 @@ with open('../source_lists/devices.txt') as routers:
             'device_type': 'cisco_ios',
             'ip': IP,
             'username': 'roger',
-            'password': 'cisco'
+            'password': __import__("os").environ["LAB_NETWORK_AUTOMATION_NETMIKO_USAGE_SSH_TO_MULTIPLE_ROUTERS_PY_PASSWORD_10"]
         }
 
         net_connect = ConnectHandler(**Router)

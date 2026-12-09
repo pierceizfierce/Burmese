@@ -4,7 +4,7 @@ iosv_l2 = {
     'device_type': 'cisco_ios',
     'ip': '10.0.0.100',
     'username': 'pierce',
-    'password': 'pierce1',  # DO NOT HARDCODE PASSWORDS
+    'password': __import__("os").environ["LAB_NETWORK_AUTOMATION_NETMIKO_USAGE_NETMIKO_USAGE_V2_PY_PASSWORD_7"],  # DO NOT HARDCODE PASSWORDS
 }
 
 net_connect = ConnectHandler(**iosv_l2)

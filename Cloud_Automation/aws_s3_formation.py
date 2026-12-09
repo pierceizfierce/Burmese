@@ -3,8 +3,8 @@ from openpyxl import Workbook
 import os
 
 # AWS credentials and region configuration
-aws_access_key_id = 'YOUR_AWS_ACCESS_KEY_ID'
-aws_secret_access_key = 'YOUR_AWS_SECRET_ACCESS_KEY'
+aws_access_key_id = __import__("os").environ["LAB_CLOUD_AUTOMATION_AWS_S3_FORMATION_PY_AWS_ACCESS_KEY_ID_6"]
+aws_secret_access_key = __import__("os").environ["LAB_CLOUD_AUTOMATION_AWS_S3_FORMATION_PY_AWS_SECRET_ACCESS_KEY_7"]
 region_name = 'YOUR_AWS_REGION'
 
 # Initialize AWS S3 client

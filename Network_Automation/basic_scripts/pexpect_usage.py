@@ -6,9 +6,9 @@ import pexpect
 
 switch = pexpect.spawn('telnet switch_ip')
 switch.expect('Username:')
-switch.sendline('your_username')
+switch.sendline(__import__("os").environ["LAB_DEVICE_USERNAME"])
 switch.expect('Password:')
-switch.sendline('your_password')
+switch.sendline(__import__("os").environ["LAB_DEVICE_PASSWORD"])
 switch.expect('Switch>')
 switch.sendline('show interfaces')
 switch.expect('Switch>')

@@ -4,7 +4,7 @@ from napalm import get_network_driver
 driver = get_network_driver('vendor')  # Replace 'vendor' with the actual vendor name
 
 # Create a dictionary with the device information
-device = driver(hostname='hostname or IP', username='username', password='password')
+device = driver(hostname='hostname or IP', username='username', password=__import__("os").environ["LAB_NETWORK_AUTOMATION_NAPALM_USAGE_NAPALM_USAGE_PY_PASSWORD_7"])
 
 # Open the connection to the device
 device.open()

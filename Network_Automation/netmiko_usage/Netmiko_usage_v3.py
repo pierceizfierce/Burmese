@@ -4,19 +4,19 @@ iosv1_l2 = {
     'device_type': 'cisco_ios',
     'ip': '10.0.0.101',
     'username': 'pierce',
-    'password': 'pierce1',  # DO NOT HARDCODE PASSWORDS
+    'password': __import__("os").environ["LAB_NETWORK_AUTOMATION_NETMIKO_USAGE_NETMIKO_USAGE_V3_PY_PASSWORD_7"],  # DO NOT HARDCODE PASSWORDS
 }
 iosv2_l2 = {
     'device_type': 'cisco_ios',
     'ip': '10.0.0.102',
     'username': 'pierce',
-    'password': 'pierce1',  # DO NOT HARDCODE PASSWORDS
+    'password': __import__("os").environ["LAB_NETWORK_AUTOMATION_NETMIKO_USAGE_NETMIKO_USAGE_V3_PY_PASSWORD_13"],  # DO NOT HARDCODE PASSWORDS
 }
 iosv3_l2 = {
     'device_type': 'cisco_ios',
     'ip': '10.0.0.103',
     'username': 'pierce',
-    'password': 'pierce1',  # DO NOT HARDCODE PASSWORDS
+    'password': __import__("os").environ["LAB_NETWORK_AUTOMATION_NETMIKO_USAGE_NETMIKO_USAGE_V3_PY_PASSWORD_19"],  # DO NOT HARDCODE PASSWORDS
 }
 
 all_devices = [iosv1_l2, iosv2_l2, iosv3_l2]

@@ -5,7 +5,7 @@ CSR = {
     'device_type': 'cisco_ios',
     'ip': '192.168.1.220',
     'username': 'roger',
-    'password': 'cisco'
+    'password': __import__("os").environ["LAB_NETWORK_AUTOMATION_NETMIKO_USAGE_SSH_TO_ROUTER_PY_PASSWORD_8"]
 }
 
 # Next establish the SSH connection

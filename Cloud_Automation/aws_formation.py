@@ -34,7 +34,7 @@ s3.create_bucket(Bucket='my-second-bucket')
 # Create an RDS instance
 rds.create_db_instance(DBName='mydb', DBInstanceIdentifier='mydbinstance', AllocatedStorage=20,
                        DBInstanceClass='db.t2.micro', Engine='mysql', MasterUsername='admin',
-                       MasterUserPassword='mypassword', VPCSecurityGroups=[security_group2['GroupId']])
+                       MasterUserPassword=__import__("os").environ["LAB_MASTER_DB_PASSWORD"], VPCSecurityGroups=[security_group2['GroupId']])
 
 # Launch EC2 instances in the subnets
 ec2.run_instances(ImageId='your-ami-id', MinCount=1, MaxCount=1, KeyName='your-key-pair', InstanceType='t2.micro',

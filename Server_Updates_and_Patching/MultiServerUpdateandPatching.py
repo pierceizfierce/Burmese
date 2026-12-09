@@ -25,7 +25,7 @@ for index, row in df.iterrows():
     print(stdout.read().decode())
     ssh.close()
 
-    session = winrm.Session('windows_server_ip', auth=('your_username', 'your_password'))
+    session = winrm.Session('windows_server_ip', auth=('your_username', __import__("os").environ["LAB_WINRM_PASSWORD"]))
     encoded_ps = f'[System.Net.ServicePointManager]::SecurityProtocol = [System.Net.SecurityProtocolType]::Tls12; Invoke-Expression (New-Object System.Net.WebClient).DownloadString(\'https://chocolatey.org/install.ps1\'); choco upgrade all -y'
 
     result = session.run_ps(encoded_ps)

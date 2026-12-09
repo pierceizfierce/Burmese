@@ -4,7 +4,7 @@ from pyVmomi import vim
 # Set your ESXi host, username, and password
 host = "10.0.0.241"
 username = "root"
-password = "QEZCczeq08^$qaz"
+password = __import__("os").environ["LAB_CLOUD_AUTOMATION_VM_CREATION_PY_PASSWORD_7"]
 
 # Connect to the ESXi host
 si = SmartConnect(host=host, user=username, pwd=password)

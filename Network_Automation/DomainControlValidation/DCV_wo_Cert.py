@@ -3,7 +3,7 @@ import requests
 
 # Replace these values with your own
 domain = "example.com"  # The domain you want to validate
-dcv_token = "your_dcv_token_here"  # The DCV token provided by your Certificate Authority
+dcv_token = __import__("os").environ["LAB_DCV_TOKEN"]  # The DCV token provided by your Certificate Authority
 dcv_endpoint = f"https://{domain}/.well-known/pki-validation/{dcv_token}"  # The DCV endpoint URL
 
 # Send a PUT request to the DCV endpoint to validate control

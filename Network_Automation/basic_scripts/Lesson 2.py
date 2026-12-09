@@ -20,7 +20,7 @@ if password:
     tn.write(password.encode('ascii') + b"\n")
 
 tn.write(b"enable\n")
-tn.write(b"pierce1\n")  # DO NOT HARDCODE PASSWORD
+tn.write(__import__("os").environ["LAB_ENABLE_PASSWORD"] .encode("utf-8") + b"\n")  # DO NOT HARDCODE PASSWORD
 tn.write(b"conf t\n")
 
 # use these individual CMDs for single changes
