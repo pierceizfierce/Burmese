@@ -1,0 +1,80 @@
+# EXAMPLE ONLY: replace diagnostic-namespace and diagnostic-user before review.
+# Do not apply unchanged. Requires an authorized RBAC administrator.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: network-diagnostics-nodes
+rules:
+  - apiGroups: [""]
+    resources: ["nodes"]
+    verbs: ["list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: network-diagnostics-nodes
+subjects:
+  - kind: User
+    name: diagnostic-user
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: ClusterRole
+  name: network-diagnostics-nodes
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: network-diagnostics
+  namespace: diagnostic-namespace
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "services"]
+    verbs: ["list"]
+  - apiGroups: ["discovery.k8s.io"]
+    resources: ["endpointslices"]
+    verbs: ["list"]
+  - apiGroups: ["networking.k8s.io"]
+    resources: ["networkpolicies"]
+    verbs: ["list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: network-diagnostics
+  namespace: diagnostic-namespace
+subjects:
+  - kind: User
+    name: diagnostic-user
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: network-diagnostics
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: network-diagnostics-dns
+  namespace: kube-system
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "services"]
+    verbs: ["list"]
+  - apiGroups: ["discovery.k8s.io"]
+    resources: ["endpointslices"]
+    verbs: ["list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: network-diagnostics-dns
+  namespace: kube-system
+subjects:
+  - kind: User
+    name: diagnostic-user
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: network-diagnostics-dns
+  apiGroup: rbac.authorization.k8s.io

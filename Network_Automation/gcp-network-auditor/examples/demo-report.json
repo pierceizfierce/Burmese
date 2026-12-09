@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-12-09T15:21:05.448073+00:00",
+  "project": "synthetic-demo",
+  "mode": "demo",
+  "findings": [
+    {
+      "check": "auto-mode",
+      "severity": "LOW",
+      "resource": "legacy-vpc",
+      "evidence": "Auto-mode VPC",
+      "recommendation": "Review planned CIDRs before hybrid connectivity."
+    },
+    {
+      "check": "flow-logs",
+      "severity": "MEDIUM",
+      "resource": "legacy-subnet",
+      "evidence": "Compute-managed subnet flow logging not indicated as enabled",
+      "recommendation": "Check effective Network Management flow log configurations before enabling anything."
+    },
+    {
+      "check": "overlap",
+      "severity": "MEDIUM",
+      "resource": "app-subnet / legacy-subnet",
+      "evidence": "10.20.0.0/24 overlaps 10.20.0.0/25 across VPCs",
+      "recommendation": "Review address allocation before peering, VPN, migration or merging networks."
+    },
+    {
+      "check": "public-management",
+      "severity": "HIGH",
+      "resource": "allow-ssh-any",
+      "evidence": "Any-source 0.0.0.0/0 ALLOW can match TCP 22",
+      "recommendation": "Verify effective rules and target scope; restrict management access to approved sources."
+    },
+    {
+      "check": "public-management",
+      "severity": "HIGH",
+      "resource": "allow-rdp-any",
+      "evidence": "Any-source ::/0 ALLOW can match TCP 3389",
+      "recommendation": "Verify effective rules and target scope; restrict management access to approved sources."
+    },
+    {
+      "check": "external-ip",
+      "severity": "MEDIUM",
+      "resource": "example-vm",
+      "evidence": "Configured external addresses: 192.0.2.10",
+      "recommendation": "Verify business need and effective firewall; consider approved private access and Cloud NAT."
+    }
+  ],
+  "inventory": {
+    "networks": [
+      {
+        "id": "app-vpc",
+        "auto_create_subnetworks": false
+      },
+      {
+        "id": "legacy-vpc",
+        "auto_create_subnetworks": true
+      }
+    ],
+    "subnetworks": [
+      {
+        "id": "app-subnet",
+        "network": "demo/global/networks/app-vpc",
+        "cidrs": [
+          "10.10.0.0/24",
+          "10.20.0.0/24"
+        ]
+      },
+      {
+        "id": "legacy-subnet",
+        "network": "demo/global/networks/legacy-vpc",
+        "cidrs": [
+          "10.20.0.0/25"
+        ]
+      }
+    ],
+    "firewalls": [
+      {
+        "id": "allow-ssh-any",
+        "network": "demo/global/networks/app-vpc",
+        "priority": 1000,
+        "direction": "INGRESS",
+        "disabled": false
+      },
+      {
+        "id": "allow-rdp-any",
+        "network": "demo/global/networks/legacy-vpc",
+        "priority": 1000,
+        "direction": "INGRESS",
+        "disabled": false
+      },
+      {
+        "id": "restricted-ssh",
+        "network": "",
+        "priority": 1000,
+        "direction": "INGRESS",
+        "disabled": false
+      }
+    ],
+    "routes": [
+      {
+        "id": "example-default",
+        "destination": "0.0.0.0/0",
+        "network": "demo/global/networks/app-vpc",
+        "priority": 1000,
+        "next_hops": {
+          "nextHopGateway": "global/gateways/default-internet-gateway"
+        }
+      }
+    ],
+    "instances": [
+      {
+        "id": "example-vm",
+        "external_ips": [
+          "192.0.2.10"
+        ]
+      }
+    ],
+    "routers": [
+      {
+        "id": "app-router",
+        "network": "demo/global/networks/app-vpc",
+        "nat_configs": [
+          {
+            "name": "app-nat",
+            "type": "PUBLIC",
+            "source_subnet_mode": "ALL_SUBNETWORKS_ALL_IP_RANGES"
+          }
+        ]
+      }
+    ]
+  },
+  "summary": {
+    "HIGH": 2,
+    "MEDIUM": 3,
+    "LOW": 1,
+    "UNKNOWN": 0
+  },
+  "complete": true
+}

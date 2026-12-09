@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "mode": "offline",
+  "timestamp": "2026-12-09T15:28:07.160251+00:00",
+  "findings": [
+    {
+      "check": "route-leak",
+      "severity": "WARN",
+      "detail": "azure-gcp: unexpected advertisement 0.0.0.0/0"
+    },
+    {
+      "check": "firewall-traversal",
+      "severity": "FAIL",
+      "detail": "azure-to-gcp: azure-firewall missing from one or both modeled directions"
+    },
+    {
+      "check": "firewall-traversal",
+      "severity": "FAIL",
+      "detail": "branch-to-azure: azure-firewall missing from one or both modeled directions"
+    },
+    {
+      "check": "route-removed",
+      "severity": "WARN",
+      "detail": "azure-vpn | 10.20.1.0/24 | azure-firewall | effective"
+    },
+    {
+      "check": "route-added",
+      "severity": "WARN",
+      "detail": "azure-vpn | 10.20.1.0/24 | azure-spoke | effective"
+    }
+  ],
+  "flows": [
+    {
+      "name": "azure-to-gcp",
+      "source": "10.20.1.10",
+      "destination": "10.30.1.10",
+      "port": 443,
+      "protocol": "TCP",
+      "forward": {
+        "status": "PASS",
+        "path": [
+          "azure-spoke",
+          "azure-firewall",
+          "azure-vpn",
+          "gcp-vpc"
+        ],
+        "decisions": [
+          {
+            "node": "azure-spoke",
+            "prefix": "10.30.1.0/24",
+            "next": "azure-firewall",
+            "origin": "UDR"
+          },
+          {
+            "node": "azure-firewall",
+            "prefix": "10.30.1.0/24",
+            "next": "azure-vpn",
+            "origin": "effective"
+          },
+          {
+            "node": "azure-vpn",
+            "prefix": "10.30.1.0/24",
+            "next": "gcp-vpc",
+            "origin": "BGP"
+          },
+          {
+            "node": "gcp-vpc",
+            "prefix": "10.30.1.0/24",
+            "next": "local",
+            "origin": "subnet"
+          }
+        ],
+        "reason": "Destination subnet reached"
+      },
+      "reverse": {
+        "status": "PASS",
+        "path": [
+          "gcp-vpc",
+          "azure-vpn",
+          "azure-spoke"
+        ],
+        "decisions": [
+          {
+            "node": "gcp-vpc",
+            "prefix": "10.20.1.0/24",
+            "next": "azure-vpn",
+            "origin": "BGP"
+          },
+          {
+            "node": "azure-vpn",
+            "prefix": "10.20.1.0/24",
+            "next": "azure-spoke",
+            "origin": "effective"
+          },
+          {
+            "node": "azure-spoke",
+            "prefix": "10.20.1.0/24",
+            "next": "local",
+            "origin": "system"
+          }
+        ],
+        "reason": "Destination subnet reached"
+      }
+    },
+    {
+      "name": "branch-to-azure",
+      "source": "10.10.1.25",
+      "destination": "10.20.1.10",
+      "port": 443,
+      "protocol": "TCP",
+      "forward": {
+        "status": "PASS",
+        "path": [
+          "branch-router",
+          "azure-vpn",
+          "azure-spoke"
+        ],
+        "decisions": [
+          {
+            "node": "branch-router",
+            "prefix": "10.20.1.0/24",
+            "next": "azure-vpn",
+            "origin": "BGP"
+          },
+          {
+            "node": "azure-vpn",
+            "prefix": "10.20.1.0/24",
+            "next": "azure-spoke",
+            "origin": "effective"
+          },
+          {
+            "node": "azure-spoke",
+            "prefix": "10.20.1.0/24",
+            "next": "local",
+            "origin": "system"
+          }
+        ],
+        "reason": "Destination subnet reached"
+      },
+      "reverse": {
+        "status": "PASS",
+        "path": [
+          "azure-spoke",
+          "azure-firewall",
+          "azure-vpn",
+          "branch-router"
+        ],
+        "decisions": [
+          {
+            "node": "azure-spoke",
+            "prefix": "10.10.1.0/24",
+            "next": "azure-firewall",
+            "origin": "UDR"
+          },
+          {
+            "node": "azure-firewall",
+            "prefix": "10.10.1.0/24",
+            "next": "azure-vpn",
+            "origin": "effective"
+          },
+          {
+            "node": "azure-vpn",
+            "prefix": "10.10.1.0/24",
+            "next": "branch-router",
+            "origin": "BGP"
+          },
+          {
+            "node": "branch-router",
+            "prefix": "10.10.1.0/24",
+            "next": "local",
+            "origin": "connected"
+          }
+        ],
+        "reason": "Destination subnet reached"
+      }
+    }
+  ],
+  "summary": {
+    "FAIL": 2,
+    "WARN": 3,
+    "UNKNOWN": 0
+  }
+}

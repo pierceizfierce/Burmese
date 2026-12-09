@@ -1,0 +1,18 @@
+{
+  "networks": [
+    {"name":"app-vpc","autoCreateSubnetworks":false},
+    {"name":"legacy-vpc","autoCreateSubnetworks":true}
+  ],
+  "subnetworks": [
+    {"name":"app-subnet","network":"projects/demo/global/networks/app-vpc","ipCidrRange":"10.10.0.0/24","secondaryIpRanges":[{"ipCidrRange":"10.20.0.0/24"}],"logConfig":{"enable":true}},
+    {"name":"legacy-subnet","network":"projects/demo/global/networks/legacy-vpc","ipCidrRange":"10.20.0.0/25","logConfig":{"enable":false}}
+  ],
+  "firewalls": [
+    {"name":"allow-ssh-any","network":"projects/demo/global/networks/app-vpc","direction":"INGRESS","priority":1000,"sourceRanges":["0.0.0.0/0"],"allowed":[{"IPProtocol":"tcp","ports":["22"]}]},
+    {"name":"allow-rdp-any","network":"projects/demo/global/networks/legacy-vpc","direction":"INGRESS","sourceRanges":["::/0"],"allowed":[{"IPProtocol":"tcp","ports":["3300-3400"]}]},
+    {"name":"restricted-ssh","sourceRanges":["192.0.2.0/24"],"allowed":[{"IPProtocol":"tcp","ports":["22"]}]}
+  ],
+  "routes":[{"name":"example-default","network":"projects/demo/global/networks/app-vpc","destRange":"0.0.0.0/0","priority":1000,"nextHopGateway":"global/gateways/default-internet-gateway"}],
+  "instances":[{"name":"example-vm","networkInterfaces":[{"accessConfigs":[{"natIP":"192.0.2.10"}]}]}],
+  "routers":[{"name":"app-router","network":"projects/demo/global/networks/app-vpc","nats":[{"name":"app-nat","type":"PUBLIC","sourceSubnetworkIpRangesToNat":"ALL_SUBNETWORKS_ALL_IP_RANGES"}]}]
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-12-09T15:15:22.157070+00:00",
+  "target": "app.example.test",
+  "port": 443,
+  "mode": "https",
+  "demo": true,
+  "findings": [
+    {
+      "stage": "DNS",
+      "status": "PASS",
+      "detail": "OS resolver returned 1 address(es): 192.0.2.10",
+      "address": null,
+      "duration_ms": null,
+      "next_step": ""
+    },
+    {
+      "stage": "TCP",
+      "status": "PASS",
+      "detail": "Connected from 192.0.2.100",
+      "address": "192.0.2.10",
+      "duration_ms": null,
+      "next_step": ""
+    },
+    {
+      "stage": "TLS",
+      "status": "PASS",
+      "detail": "Verified identity; protocol=TLSv1.3",
+      "address": "192.0.2.10",
+      "duration_ms": null,
+      "next_step": ""
+    },
+    {
+      "stage": "CERT",
+      "status": "WARN",
+      "detail": "Leaf certificate expires in 12.0 days",
+      "address": "192.0.2.10",
+      "duration_ms": null,
+      "next_step": "Coordinate certificate renewal."
+    },
+    {
+      "stage": "HTTP",
+      "status": "PASS",
+      "detail": "HEAD / returned HTTP 200",
+      "address": "192.0.2.10",
+      "duration_ms": null,
+      "next_step": ""
+    }
+  ],
+  "summary": {
+    "PASS": 4,
+    "WARN": 1,
+    "FAIL": 0,
+    "SKIP": 0
+  }
+}

@@ -1,0 +1,10 @@
+title: Network audit reader
+description: Example minimum Compute Engine list permissions for the auditor
+stage: GA
+includedPermissions:
+  - compute.networks.list
+  - compute.subnetworks.list
+  - compute.firewalls.list
+  - compute.routes.list
+  - compute.instances.list
+  - compute.routers.list
