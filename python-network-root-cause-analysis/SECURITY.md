@@ -1,0 +1,2 @@
+# Security
+Incident evidence can include network topology, IPs, identities and application traces; sanitize before processing or sharing. Only fixed event fields are reported, but identifiers may still be sensitive. Never put credentials in event metadata. Input size capped, no execution, network calls or auto-remediation. Keep evidence access controlled, immutable where required, and preserve original timestamps/provenance. Scores are not an automated change authority.

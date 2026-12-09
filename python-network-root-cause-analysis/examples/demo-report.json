@@ -1,0 +1,75 @@
+{
+  "incident": "atlas-hybrid-20261209",
+  "paths": [
+    {
+      "path": "atlas-azure-branch",
+      "timeline": [
+        {
+          "id": "E1",
+          "timestamp": "2026-12-09T12:01:00Z",
+          "source": "branch-interface",
+          "signal": "interface_errors"
+        },
+        {
+          "id": "E2",
+          "timestamp": "2026-12-09T12:02:00Z",
+          "source": "branch-interface",
+          "signal": "link_down"
+        },
+        {
+          "id": "E3",
+          "timestamp": "2026-12-09T12:02:30Z",
+          "source": "azure-gateway",
+          "signal": "bgp_down"
+        },
+        {
+          "id": "E4",
+          "timestamp": "2026-12-09T12:03:00Z",
+          "source": "client",
+          "signal": "probe_failed"
+        },
+        {
+          "id": "E5",
+          "timestamp": "2026-12-09T12:04:00Z",
+          "source": "client-resolver",
+          "signal": "dns_success"
+        },
+        {
+          "id": "E6",
+          "timestamp": "2026-12-09T12:04:30Z",
+          "source": "change-record",
+          "signal": "policy_change"
+        }
+      ],
+      "hypotheses": [
+        {
+          "hypothesis": "physical_or_underlay",
+          "priority_weight": 7,
+          "supporting_ids": [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          "counter_observation_ids": [],
+          "next_step": "Check optic, CRC/drop counters, remote port and underlay reachability.",
+          "status": "UNCONFIRMED"
+        },
+        {
+          "hypothesis": "routing_or_vpn",
+          "priority_weight": 4,
+          "supporting_ids": [
+            "E3",
+            "E4"
+          ],
+          "counter_observation_ids": [],
+          "next_step": "Compare expected routes, BGP peers, tunnel status and return path.",
+          "status": "UNCONFIRMED"
+        }
+      ],
+      "assessment": "NEEDS_REVIEW"
+    }
+  ],
+  "ignored_events": 1,
+  "note": "Priority weights are triage heuristics, not confidence or root cause. Counter-observations may indicate recovery."
+}

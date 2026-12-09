@@ -1,0 +1,7 @@
+# Cisco FMC REST API Automation Toolkit
+Read-only FMC ACP review and domain object inventory. Mock FMC fmc.atlas.example, network 10.80.20.0/24 and fictional UUIDs. Run python audit.py --demo and python -m unittest discover -s tests -v. Demo flags broad allow, missing logging and unresolved references.
+## Live
+FMC on-prem API, not cloud-delivered FMC. Install optional requirements in a venv. Use approved read-only API account, explicit manager HTTPS authority, domain and policy UUID and a trusted CA file if needed. Password prompted, not CLI. Example identifiers in mock-acp.json. Call only authorized target; verify API Explorer against deployed FMC version. POST is authentication only; GET expanded accessrules and networks/hosts/networkgroups with bounded offset pagination. No mutation or deployment endpoints.
+## Interpretation
+Candidate rules only; missing source/port entries may mean ANY, object refs unresolved; other dimensions, aggregation, default action, policy order, IPS, zone routing and deployed FTD status not evaluated. FMC Save and Deploy are distinct operations, neither performed. Exit 0 no findings, 1 review findings, 2 incomplete/error. No live API tested.
+References: [FMC authentication](https://www.cisco.com/c/en/us/td/docs/security/firepower/70/api/REST/firepower_management_center_rest_api_quick_start_guide_70/Connecting_With_A_Client.html), [access rule API](https://developer.cisco.com/docs/fmc-ansible/getallaccessrule/).

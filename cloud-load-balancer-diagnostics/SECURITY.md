@@ -1,0 +1,2 @@
+# Security
+Use scoped AWS elasticloadbalancing:DescribeListeners, DescribeTargetGroups and DescribeTargetHealth permissions (validate IAM scope support), approved profile and secure SDK defaults. For Azure exports use authorized metric read access. Never hardcode keys or tokens. No raw error responses or credentials emitted. Target IDs and addresses are sensitive; protect and redact files. No automatic deregistration, change, probe or listener modification.

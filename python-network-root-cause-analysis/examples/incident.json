@@ -1,0 +1,64 @@
+{
+  "incident": "atlas-hybrid-20261209",
+  "start": "2026-12-09T12:00:00Z",
+  "end": "2026-12-09T12:10:00Z",
+  "path_ids": [
+    "atlas-azure-branch"
+  ],
+  "mock_network": {
+    "branch": "10.10.0.0/16",
+    "azure": "10.20.0.0/16",
+    "peer": "192.0.2.2"
+  },
+  "events": [
+    {
+      "id": "E1",
+      "timestamp": "2026-12-09T12:01:00Z",
+      "source": "branch-interface",
+      "signal": "interface_errors",
+      "path": "atlas-azure-branch"
+    },
+    {
+      "id": "E2",
+      "timestamp": "2026-12-09T12:02:00Z",
+      "source": "branch-interface",
+      "signal": "link_down",
+      "path": "atlas-azure-branch"
+    },
+    {
+      "id": "E3",
+      "timestamp": "2026-12-09T12:02:30Z",
+      "source": "azure-gateway",
+      "signal": "bgp_down",
+      "path": "atlas-azure-branch"
+    },
+    {
+      "id": "E4",
+      "timestamp": "2026-12-09T12:03:00Z",
+      "source": "client",
+      "signal": "probe_failed",
+      "path": "atlas-azure-branch"
+    },
+    {
+      "id": "E5",
+      "timestamp": "2026-12-09T12:04:00Z",
+      "source": "client-resolver",
+      "signal": "dns_success",
+      "path": "atlas-azure-branch"
+    },
+    {
+      "id": "E6",
+      "timestamp": "2026-12-09T12:04:30Z",
+      "source": "change-record",
+      "signal": "policy_change",
+      "path": "atlas-azure-branch"
+    },
+    {
+      "id": "E7",
+      "timestamp": "2026-12-09T12:09:00Z",
+      "source": "different-path",
+      "signal": "vpn_down",
+      "path": "unrelated"
+    }
+  ]
+}

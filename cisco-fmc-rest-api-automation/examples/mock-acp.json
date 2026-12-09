@@ -1,0 +1,67 @@
+{
+  "manager": "https://fmc.atlas.example",
+  "domain": "11111111-2222-4333-8444-555555555555",
+  "policy": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+  "items": [
+    {
+      "id": "r1",
+      "name": "approved-https",
+      "action": "ALLOW",
+      "enabled": true,
+      "sourceNetworks": {
+        "literals": [
+          {
+            "type": "Network",
+            "value": "10.80.20.0/24"
+          }
+        ]
+      },
+      "destinationPorts": {
+        "literals": [
+          {
+            "type": "PortLiteral",
+            "protocol": "6",
+            "port": "443"
+          }
+        ]
+      },
+      "logEnd": true
+    },
+    {
+      "id": "r2",
+      "name": "wide-rule",
+      "action": "ALLOW",
+      "enabled": true,
+      "sourceNetworks": {},
+      "destinationPorts": {},
+      "logEnd": false
+    },
+    {
+      "id": "r3",
+      "name": "object-based",
+      "action": "ALLOW",
+      "enabled": true,
+      "sourceNetworks": {
+        "objects": [
+          {
+            "name": "atlas-branch"
+          }
+        ]
+      },
+      "destinationPorts": {
+        "objects": [
+          {
+            "name": "HTTPS"
+          }
+        ]
+      },
+      "logEnd": true
+    },
+    {
+      "id": "r4",
+      "action": "BLOCK",
+      "enabled": true,
+      "logEnd": true
+    }
+  ]
+}

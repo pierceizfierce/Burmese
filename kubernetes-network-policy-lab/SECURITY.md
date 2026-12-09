@@ -1,0 +1,2 @@
+# Security
+Namespace-scoped default deny in/out, explicit bidirectional permits, DNS restricted, no service-account tokens, nonroot runtime seccomp, no privilege escalation, read-only root and dropped capabilities. Images use version tags for reproducible lab intent; verify registry digest/signature and update before an approved run. No actual database, secrets, external exposure or automated deployment. NetworkPolicy needs CNI enforcement and does not cover every node/host path. Verify with positive/negative tests.

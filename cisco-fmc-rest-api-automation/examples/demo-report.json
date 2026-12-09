@@ -1,0 +1,24 @@
+{
+  "rules_reviewed": 4,
+  "inventory_counts": {},
+  "findings": [
+    {
+      "rule_index": 1,
+      "code": "BROAD_ALLOW",
+      "status": "HIGH",
+      "detail": "Allow/trust candidate has unrestricted source and destination ports"
+    },
+    {
+      "rule_index": 1,
+      "code": "LOGGING",
+      "status": "WARN",
+      "detail": "No begin/end connection logging indicated"
+    },
+    {
+      "rule_index": 2,
+      "code": "OBJECT_REFERENCE",
+      "status": "UNKNOWN",
+      "detail": "Resolve network/port objects and groups before effective evaluation"
+    }
+  ]
+}

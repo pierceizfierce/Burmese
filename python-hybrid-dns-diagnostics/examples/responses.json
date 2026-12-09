@@ -1,0 +1,30 @@
+{
+  "onprem-private": {
+    "state": "NOERROR",
+    "answers": [
+      "192.0.2.10"
+    ],
+    "ms": 40
+  },
+  "azure-private": {
+    "state": "NOERROR",
+    "answers": [
+      "10.20.1.10"
+    ],
+    "cname_chain": [
+      "app.private.atlas.example."
+    ],
+    "ms": 30
+  },
+  "aws-private": {
+    "state": "TIMEOUT",
+    "ms": 5000
+  },
+  "reverse": {
+    "state": "NOERROR",
+    "answers": [
+      "DB.ATLAS.EXAMPLE."
+    ],
+    "ms": 25
+  }
+}

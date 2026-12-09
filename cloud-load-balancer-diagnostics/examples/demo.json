@@ -1,0 +1,102 @@
+{
+  "as_of": "2026-12-09T12:00:00Z",
+  "aws": {
+    "expected_ports": [
+      443
+    ],
+    "listeners": [
+      {
+        "Port": 443,
+        "Protocol": "HTTPS"
+      }
+    ],
+    "target_groups": [
+      {
+        "name": "atlas-app",
+        "targets": [
+          {
+            "Target": {
+              "Id": "10.50.1.11",
+              "Port": 8443
+            },
+            "TargetHealth": {
+              "State": "healthy"
+            }
+          },
+          {
+            "Target": {
+              "Id": "10.50.1.12",
+              "Port": 8443
+            },
+            "TargetHealth": {
+              "State": "unhealthy",
+              "Reason": "Target.Timeout"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "azure": {
+    "expected_series": [
+      {
+        "BackendIPAddress": "10.60.1.11",
+        "BackendPort": "443",
+        "FrontendIPAddress": "10.60.0.10",
+        "FrontendPort": "443",
+        "ProtocolType": "TCP"
+      }
+    ],
+    "metrics": {
+      "value": [
+        {
+          "name": {
+            "value": "DipAvailability"
+          },
+          "timeseries": [
+            {
+              "metadatavalues": [
+                {
+                  "name": {
+                    "value": "BackendIPAddress"
+                  },
+                  "value": "10.60.1.11"
+                },
+                {
+                  "name": {
+                    "value": "BackendPort"
+                  },
+                  "value": "443"
+                },
+                {
+                  "name": {
+                    "value": "FrontendIPAddress"
+                  },
+                  "value": "10.60.0.10"
+                },
+                {
+                  "name": {
+                    "value": "FrontendPort"
+                  },
+                  "value": "443"
+                },
+                {
+                  "name": {
+                    "value": "ProtocolType"
+                  },
+                  "value": "TCP"
+                }
+              ],
+              "data": [
+                {
+                  "timeStamp": "2026-12-09T11:59:00Z",
+                  "average": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+reports/
+private/
+*.tfstate
+*.tfstate.*
+*.tfplan
+.terraform/
+*.tfvars
+*.pem
+*.key
+

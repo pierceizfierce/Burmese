@@ -1,0 +1,2 @@
+# Interview
+Explain listener versus target group and health probe versus data path. AWS timeout is evidence, not a proven firewall block; check backend listener, security group, return route and application logs. Azure DipAvailability is a sample percentage, not instantaneous backend state; dimensions must identify exact flow. Missing samples are UNKNOWN. Describe read-only SDK pagination, partial target collection failure, structured report/exit codes, and what a separate DNS/TLS client probe could add. Demo uses synthetic data and mocked SDK; no live resources tested.

@@ -1,0 +1,2 @@
+# Security
+Use separate scoped API account and verified manager certificates. No TLS bypass, token printing, redirects or raw response logging; tokens in process memory only. Explicit UUID scope, bounded pages and timeouts. Audit data can expose security policy, keep private; no secrets in repository. No object/rule creation, edit or deploy; any proposed correction requires reviewed change ticket, backup, traffic validation and rollback.

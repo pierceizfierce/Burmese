@@ -1,0 +1,9 @@
+# Kubernetes Network Policy Lab
+A three-tier microsegmentation exercise with Client -> Web TCP/8080 -> App TCP/8443 -> DB TCP/5432. All listeners are simulated HTTP endpoints, not TLS or PostgreSQL. Namespace atlas-net-lab, ClusterIP Services, no public ingress, credentials or host networking. Kubernetes dynamically assigns IPs; do not fabricate fixed cluster IPs. Example logical pod CIDR 10.244.0.0/16 is illustrative only.
+## Offline
+Python 3.11+: python build_lab.py regenerates lab.json; python -m unittest discover -s tests -v validates the intended policy matrix and hardened pod settings. No cluster contacted.
+## Optional authorized disposable lab
+Requires a NetworkPolicy-capable CNI and verified context. Review namespace collision, Pod Security, image provenance and actual DNS labels. Do not apply to production. The generated List can be inspected with kubectl --context atlas-lab apply --dry-run=client -f lab.json (context is fictional; dry-run may need API discovery). Apply only through an approved lab process. A separate authorized exec/wget test can compare client->web success, web->app success and direct web->db denial, with actual readiness first. Use service names, e.g. wget -T 3 -qO- http://web:8080/ from client; negative timeout is not proof without positive control. Default deny blocks DNS except specific kube-system/kube-dns labels; validate NodeLocal DNS and CNI differences.
+## Rollback
+In approved disposable lab delete only dedicated lab objects/namespace after confirming it contains no unrelated resources. No deployment or delete command automated. Tests are a simplified selector model, not live dataplane proof.
+References: [NetworkPolicy](https://kubernetes.io/docs/concepts/services-networking/network-policies/), [Pod Security](https://kubernetes.io/docs/concepts/security/pod-security-standards/).

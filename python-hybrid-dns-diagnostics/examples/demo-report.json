@@ -1,0 +1,58 @@
+[
+  {
+    "id": "onprem-private",
+    "resolver": "onprem",
+    "name": "app.atlas.example.",
+    "type": "A",
+    "status": "FAIL",
+    "detail": "Resolver view differs from approved expected answers",
+    "state": "NOERROR",
+    "answers": [
+      "192.0.2.10"
+    ],
+    "cname_chain": [],
+    "ms": 40
+  },
+  {
+    "id": "azure-private",
+    "resolver": "azure",
+    "name": "app.atlas.example.",
+    "type": "A",
+    "status": "PASS",
+    "detail": "Expected resolver view matches",
+    "state": "NOERROR",
+    "answers": [
+      "10.20.1.10"
+    ],
+    "cname_chain": [
+      "app.private.atlas.example."
+    ],
+    "ms": 30
+  },
+  {
+    "id": "aws-private",
+    "resolver": "aws",
+    "name": "db.atlas.example.",
+    "type": "A",
+    "status": "UNKNOWN",
+    "detail": "Resolver timed out; check route, firewall and service",
+    "state": "TIMEOUT",
+    "answers": [],
+    "cname_chain": [],
+    "ms": 5000
+  },
+  {
+    "id": "reverse",
+    "resolver": "aws",
+    "name": "20.1.30.10.in-addr.arpa.",
+    "type": "PTR",
+    "status": "PASS",
+    "detail": "Expected resolver view matches",
+    "state": "NOERROR",
+    "answers": [
+      "DB.ATLAS.EXAMPLE."
+    ],
+    "cname_chain": [],
+    "ms": 25
+  }
+]

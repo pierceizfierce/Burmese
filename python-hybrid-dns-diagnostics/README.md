@@ -1,0 +1,7 @@
+# Hybrid DNS Diagnostics
+Compare expected DNS views across explicit on-prem, Azure and AWS resolvers. Mock addresses 10.10.0.53, 10.20.0.53, 10.30.0.53; fictional atlas.example names. `python diagnose.py --demo` demonstrates wrong public answer, correct private view, timeout and PTR. Python standard library offline; tests via unittest.
+## Live
+Install optional requirements; copy config to an approved private file with actual resolver/record allowlist and expectations. `python diagnose.py --live --config approved.json` sends only configured queries, bounded lifetime and max 100 per run. No public fallback. DNS queries are active traffic and may expose names; only authorized resolvers. A/AAAA, CNAME, PTR, latency and observed CNAME chain, no recursion trace or DNSSEC validation; NoNameservers is generic resolver error, not necessarily SERVFAIL. PTR expectation doesn't establish forward-confirmed reverse unless you also configure corresponding A/AAAA. Exact sets are policy choices and may not suit load-balanced answers.
+## Diagnosis
+Compare the same DNS name from each resolver; inspect conditional forwarding and private-zone links; check TCP/UDP 53, route and MTU; do not add public resolvers to bypass internal DNS. Exit 0 pass, 1 mismatch, 2 unknown/error. JSON output new file.
+References: [dnspython](https://dnspython.readthedocs.io/en/stable/resolver-class.html), [AWS Resolver](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver.html), [Azure Private DNS](https://learn.microsoft.com/azure/private-link/private-endpoint-dns-integration).

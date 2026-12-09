@@ -1,0 +1,30 @@
+{
+  "findings": [
+    {
+      "status": "PASS",
+      "resource": "aws-listener",
+      "detail": "Expected listener 443 present"
+    },
+    {
+      "status": "PASS",
+      "resource": "atlas-app:10.50.1.11",
+      "detail": "Target state=healthy"
+    },
+    {
+      "status": "FAIL",
+      "resource": "atlas-app:10.50.1.12",
+      "detail": "Target state=unhealthy; Check probe listener, security groups, routing and timeout"
+    },
+    {
+      "status": "FAIL",
+      "resource": "azure-backend:10.60.1.11:443",
+      "detail": "Observed probe success 0% over metric sample; check probe port/path and NSG when degraded"
+    }
+  ],
+  "summary": {
+    "PASS": 2,
+    "WARN": 0,
+    "FAIL": 2,
+    "UNKNOWN": 0
+  }
+}
