@@ -1,0 +1,5 @@
+{
+  "advertised_prefixes": 32,
+  "prefix_limit_enabled": true,
+  "unexpected_prefixes": 0
+}

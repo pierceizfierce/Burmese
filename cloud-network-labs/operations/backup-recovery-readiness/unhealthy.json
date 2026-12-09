@@ -1,0 +1,5 @@
+{
+  "backup_age_hours": 72,
+  "restore_test_passed": false,
+  "encrypted_backup": false
+}

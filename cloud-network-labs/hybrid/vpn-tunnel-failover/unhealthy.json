@@ -1,0 +1,5 @@
+{
+  "active_tunnels": 1,
+  "route_failover_tested": false,
+  "packet_loss_pct": 8
+}

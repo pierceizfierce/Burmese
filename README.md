@@ -1,5 +1,15 @@
 # Burmese | Python Network & Infrastructure Automation
 
+## Cloud Network Engineering Lab Catalog
+
+Explore [60 new cloud network engineering labs](./cloud-network-labs), organized by
+routing, security, operations, hybrid connectivity, AWS, Azure, and GCP.
+
+Each lab has documented thresholds, synthetic pass/fail evidence, and a local
+validation workflow. These are offline training exercises; they do not collect
+live cloud telemetry or deploy resources. Existing featured projects and learning
+examples remain available below.
+
 A collection of Python projects, diagnostic tools, and automation
 scripts demonstrating network engineering, cloud connectivity,
 infrastructure management, network security, and operational troubleshooting.
@@ -243,3 +253,7 @@ These examples are not represented as validated production deployments.
 ## License
 
 See [LICENSE.md](./LICENSE.md) for licensing information.
+
+## Automated testing
+
+See [GitHub Actions CI](./CI.md) for the offline validation workflow, local test commands and security scope.

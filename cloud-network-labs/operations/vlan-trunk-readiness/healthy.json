@@ -1,0 +1,5 @@
+{
+  "missing_vlans": 0,
+  "native_vlan_match": true,
+  "unexpected_vlans": 0
+}

@@ -1,0 +1,5 @@
+{
+  "legacy_tls_enabled": true,
+  "certificate_valid": false,
+  "weak_cipher_count": 2
+}

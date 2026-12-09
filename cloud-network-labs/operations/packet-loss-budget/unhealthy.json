@@ -1,0 +1,5 @@
+{
+  "loss_pct": 7,
+  "jitter_ms": 48,
+  "rtt_ms": 350
+}

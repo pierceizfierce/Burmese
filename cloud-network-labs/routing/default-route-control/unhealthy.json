@@ -1,0 +1,5 @@
+{
+  "default_routes": 2,
+  "approved_next_hop": false,
+  "blackhole_defaults": 1
+}
