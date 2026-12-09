@@ -1,115 +1,245 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Burmese Python Project README</title>
-</head>
-<body>
+# Burmese | Python Network & Infrastructure Automation
 
-<h1>Burmese Python Project README</h1>
+A collection of Python projects, diagnostic tools, and automation
+scripts demonstrating network engineering, cloud connectivity,
+infrastructure management, network security, and operational troubleshooting.
 
-<p>Welcome to the Python branch of our GitHub repository! This README provides an overview of the Python project's content, instructions on how to set up and run the project, and guidelines for contributing.</p>
+The repository covers AWS, Azure, Google Cloud, Kubernetes, Cisco,
+enterprise networking, and hybrid infrastructure environments.
 
-<h2>Table of Contents</h2>
-<ul>
-    <li><a href="#project-overview">Project Overview</a></li>
-    <li><a href="#project-structure">Project Structure</a></li>
-    <li><a href="#getting-started">Getting Started</a></li>
-    <li><a href="#prerequisites">Prerequisites</a></li>
-    <li><a href="#installation">Installation</a></li>
-    <li><a href="#usage">Usage</a></li>
-    <li><a href="#contributing">Contributing</a></li>
-    <li><a href="#license">License</a></li>
-</ul>
+It includes both foundational Python exercises and advanced
+engineering projects.
 
-<h2 id="project-overview">Project Overview</h2>
-<p>This repository hosts a Python project that <em>[briefly describe what your Python project does]</em>. We aim to <em>[describe the project's goals and objectives]</em>. The Python code in this repository is organized, well-documented, and designed for <em>[describe the intended use or audience]</em>.</p>
+## Featured Network Engineering Projects
 
-<h2 id="project-structure">Project Structure</h2>
-<p>The project repository is structured as follows:</p>
-<pre>
-python-branch/
-│
-├── src/                # Source code directory
-│   ├── main.py         # Main Python script
-│   ├── module1.py      # Additional Python modules
-│   ├── ...
-│
-├── tests/              # Unit tests and test data
-│   ├── test_main.py    # Tests for the main script
-│   ├── test_module1.py # Tests for module1
-│   ├── ...
-│
-├── data/               # Data files or examples
-├── docs/               # Project documentation
-├── LICENSE             # Project license
-├── README.md           # This file
-└── ...
-</pre>
+| Project | Description |
+|---|---|
+| [Network Root Cause Analysis](./python-network-root-cause-analysis) | Correlates network diagnostic observations to identify potential connectivity issues. |
+| [Hybrid DNS Diagnostics](./python-hybrid-dns-diagnostics) | Troubleshoots DNS resolution across hybrid network environments. |
+| [Cloud Load Balancer Diagnostics](./cloud-load-balancer-diagnostics) | Analyzes cloud load balancer configuration and potential connectivity issues. |
+| [Azure Hybrid Path Analyzer](./Network_Automation/azure-hybrid-path-analyzer) | Evaluates network connectivity paths and potential routing or security issues in hybrid Azure environments. |
+| [GCP Network Connectivity Analyzer](./Network_Automation/gcp-network-connectivity-analyzer) | Analyzes Google Cloud network connectivity and potential traffic path issues. |
+| [GCP Network Auditor](./Network_Automation/gcp-network-auditor) | Audits Google Cloud network configuration and potential security risks. |
+| [Kubernetes Network Diagnostics](./Network_Automation/kubernetes-network-diagnostics) | Examines Kubernetes network health, service endpoints, DNS readiness, and network policies. |
+| [Kubernetes Network Policy Lab](./kubernetes-network-policy-lab) | Demonstrates Kubernetes network isolation and security policy concepts. |
+| [Cisco FMC REST API Automation](./cisco-fmc-rest-api-automation) | Demonstrates firewall policy auditing through Cisco Firepower Management Center REST APIs. |
 
-<h2 id="getting-started">Getting Started</h2>
+## Cloud Infrastructure Automation
 
-<h3 id="prerequisites">Prerequisites</h3>
-<p>Before using or contributing to this Python project, please make sure you have the following prerequisites installed:</p>
-<ul>
-    <li>Python: This project is developed for Python <em>[specify the Python version]</em>. You can download Python from the <a href="https://www.python.org/">official Python website</a>.</li>
-</ul>
+The [Cloud Automation](./Cloud_Automation) directory contains Python
+scripts exploring virtual infrastructure provisioning and AWS services.
 
-<h3 id="installation">Installation</h3>
-<p>Clone this repository to your local machine:</p>
-<pre><code>git clone https://github.com/your-username/python-branch.git</code></pre>
-<p>Navigate to the project directory:</p>
-<pre><code>cd python-branch</code></pre>
-<p>Create a virtual environment (optional but recommended):</p>
-<pre><code>python -m venv venv</code></pre>
-<p>Activate the virtual environment:</p>
-<ul>
-    <li>On Windows:</li>
-    <pre><code>venv\Scripts\activate</code></pre>
-    <li>On macOS and Linux:</li>
-    <pre><code>source venv/bin/activate</code></pre>
-</ul>
-<p>Install project dependencies:</p>
-<pre><code>pip install -r requirements.txt</code></pre>
+| Script | Description |
+|---|---|
+| [Virtual Machine Creation](./Cloud_Automation/VM_Creation.py) | Virtual machine provisioning automation. |
+| [AWS Infrastructure Formation](./Cloud_Automation/aws_formation.py) | AWS infrastructure provisioning examples. |
+| [AWS EC2 Formation](./Cloud_Automation/aws_EC2_formation_v2.py) | EC2 instance provisioning automation. |
+| [AWS Elastic Load Balancing](./Cloud_Automation/aws_ELB_formation.py) | AWS load balancer provisioning examples. |
+| [AWS Route 53](./Cloud_Automation/aws_Route53zone_formation.py) | DNS hosted zone automation. |
+| [AWS S3](./Cloud_Automation/aws_s3_formation.py) | S3 storage provisioning examples. |
+| [AWS Auto Scaling](./Cloud_Automation/basic_auto_scaling_config.py) | Basic auto scaling configuration. |
+| [AWS EBS](./Cloud_Automation/ebs_config.py) | Elastic Block Store configuration automation. |
 
-<h2 id="usage">Usage</h2>
-<p>Describe how to use the project. Provide examples, command-line arguments, or configuration files if applicable.</p>
+## Enterprise Network Automation
 
-<h2 id="contributing">Contributing</h2>
-<p>We welcome contributions from the community. If you want to contribute to this Python project, please follow these guidelines:</p>
-<ol>
-    <li>Fork the repository.</li>
-    <li>Create a new branch from the main branch for your changes.</li>
-    <li>Make your changes, add or update Python code, tests, or documentation.</li>
-    <li>Test your changes to ensure they work as expected.</li>
-    <li>Create a pull request to the main branch of this repository.</li>
-    <li>Ensure your pull request includes a clear description of the changes you made and why they are valuable.</li>
-</ol>
+The [Network Automation](./Network_Automation) directory contains
+scripts demonstrating programmatic network device management,
+configuration collection, and connectivity troubleshooting.
 
-<h2 id="license">License</h2>
-<p>MIT License
+### Netmiko Automation
 
-Copyright (c) 2024 Damori Pierce
+[View Netmiko scripts](./Network_Automation/netmiko_usage)
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+- Single-device and multi-device SSH connectivity
+- Router configuration backups
+- Multi-router configuration backups
+- Network device configuration management
+- Device type handling
+- Configuration saving
+- Multiple Netmiko implementation examples
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+### NAPALM Automation
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-</p>
+[View NAPALM scripts](./Network_Automation/napalm_usage)
 
-</body>
-</html>
+- Programmatic network device interaction
+- Network automation using vendor abstraction
+- Multiple NAPALM implementation examples
+
+### Python and Ansible Integration
+
+[View Ansible integration scripts](./Network_Automation/ansible_python)
+
+- Executing Ansible through Python
+- Invoking network configuration playbooks
+- Integrating Python with configuration management workflows
+
+### Connectivity and Device Troubleshooting
+
+| Project | Description |
+|---|---|
+| [Basic Network Scripts](./Network_Automation/basic_scripts) | Foundational network automation and device interaction examples. |
+| [Port Connectivity Check](./Network_Automation/basic_scripts/check_port.py) | Network port connectivity testing. |
+| [SSH Device Connectivity](./Network_Automation/basic_scripts/SSH%20Into%20device%20%28SW%29.py) | SSH-based network device interaction. |
+| [Serial Connectivity](./Network_Automation/basic_scripts/Serial_into_device.py) | Serial connection automation. |
+| [Pexpect Automation](./Network_Automation/basic_scripts/pexpect_usage.py) | Interactive command automation. |
+| [Ping Diagnostics](./Network_Automation/subprocess/ping.py) | Programmatic connectivity testing. |
+| [Ping and Traceroute](./Network_Automation/subprocess/ping-trace.py) | Network reachability and traffic path diagnostics. |
+
+## Certificate and Domain Validation
+
+[View Domain Control Validation scripts](./Network_Automation/DomainControlValidation)
+
+- Domain control validation examples
+- Certificate-related validation workflows
+- Certificate and non-certificate script variations
+
+## System Administration and Patch Management
+
+[View server maintenance scripts](./Server_Updates_and_Patching)
+
+| Script | Description |
+|---|---|
+| [Server Updates and Patching](./Server_Updates_and_Patching/ServerUpdatesandPatching.py) | Server update and maintenance automation. |
+| [Multi-Server Updates and Patching](./Server_Updates_and_Patching/MultiServerUpdateandPatching.py) | Update and maintenance automation across multiple servers. |
+
+## System Monitoring
+
+[View system monitoring scripts](./System_Monitoing)
+
+- Software and system monitoring examples
+- Multiple monitoring script implementations
+- Python-based operational monitoring
+
+## Additional Python Projects
+
+| Project | Description |
+|---|---|
+| [Ecommerce Utilities](./Side_Projects/Ecommerce) | Shipping and ecommerce-related programming examples. |
+| [Media Organizer](./Side_Projects/MediaOrganizer) | File discovery, organization, and automated media file renaming. |
+
+## Python Fundamentals
+
+The [Lessons](./Lessons) directory contains foundational programming
+exercises demonstrating:
+
+- Variables and expressions
+- Arithmetic and logical operators
+- Conditional statements
+- For and while loops
+- Lists, tuples, and dictionaries
+- Functions and arguments
+- Classes and constructors
+- Object-oriented programming
+- Inheritance
+- Exception handling
+- Python modules and packages
+- File and directory operations
+- Reusable functions
+- User input and basic application development
+
+These exercises document the progression from foundational Python
+programming to more advanced infrastructure and network automation.
+
+## Technical Skills Demonstrated
+
+### Network Engineering
+
+- Network connectivity troubleshooting
+- Routing and traffic path analysis
+- Hybrid cloud connectivity
+- DNS diagnostics
+- Load balancer diagnostics
+- Network configuration management
+- Root cause analysis
+- Network device automation
+- Multi-vendor networking
+
+### Cloud and Infrastructure
+
+- AWS infrastructure automation
+- Microsoft Azure networking
+- Google Cloud networking
+- Kubernetes networking
+- Hybrid infrastructure
+- Virtual machine provisioning
+- Server maintenance and patching
+
+### Network Security
+
+- Firewall policy auditing
+- Network segmentation
+- Kubernetes network policies
+- Certificate and domain validation
+- Configuration security analysis
+- Read-only diagnostic workflows
+- Least-privilege access principles
+
+### Software and Automation Engineering
+
+- Python
+- REST API integration
+- JSON processing
+- Netmiko
+- NAPALM
+- Ansible integration
+- SSH automation
+- Boto3 and cloud automation concepts
+- Error and exception handling
+- Structured reporting
+- Modular programming
+- Automated unit testing
+- Git and version control
+
+## Security Practices
+
+Security considerations demonstrated across the repository include:
+
+- Separation of credentials from source code
+- Environment-based credential management
+- Exclusion of sensitive local files through .gitignore
+- Use of mock data and illustrative network addresses
+- Read-only API access for diagnostic and auditing workflows
+- Least-privilege access principles
+- Human-reviewed infrastructure changes
+
+Older learning examples should be reviewed before use in
+any operational environment.
+
+## Testing and Documentation
+
+Featured projects include, where applicable:
+
+- Detailed project documentation
+- Commented Python source code
+- Mock network environments
+- Example configuration files
+- Python unit tests
+- Structured diagnostic reports
+- Security documentation
+- Error handling
+- Technical walkthroughs
+
+## Getting Started
+
+Each featured project contains its own README describing its
+requirements, configuration, dependencies, and execution procedures.
+
+Review the relevant documentation before running any script.
+
+Use isolated lab environments and mock data whenever possible.
+Do not execute provisioning or configuration-changing scripts
+against production infrastructure without appropriate review
+and authorization.
+
+## Disclaimer
+
+This repository contains personal lab projects, educational exercises,
+and technical demonstrations developed to explore Python programming,
+network engineering, infrastructure automation, and security.
+
+These examples are not represented as validated production deployments.
+
+## License
+
+See [LICENSE.md](./LICENSE.md) for licensing information.
