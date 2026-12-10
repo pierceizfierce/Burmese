@@ -1,0 +1,3 @@
+# Kubernetes Deployment Image Rollback Manager
+
+Find an exact owned ReplicaSet revision and restore one named container image, not the entire historic template. Requires current expected immutable digest, prior immutable digest, and lab ownership. Default inspect; dry-run requests admission; apply additionally requires exact --confirm-context and --confirm-revision. Use --name, --namespace, --context, --kubeconfig, --revision, --container and --expected-current-image. JSON Patch checks resourceVersion, name and image before write. Inspect revision, approval and rollback impact; verify rollout and application traffic afterward. No live change tested.

@@ -1,0 +1,29 @@
+{
+  "azure": [
+    {
+      "name": "atlas-vnet",
+      "addressSpace": {
+        "addressPrefixes": [
+          "10.60.0.0/16"
+        ]
+      },
+      "subnets": [
+        {
+          "name": "app"
+        }
+      ]
+    }
+  ],
+  "gcp": [
+    {
+      "name": "atlas-subnet",
+      "network": "projects/atlas-example-lab/global/networks/atlas-vpc",
+      "ipCidrRange": "10.60.10.0/24",
+      "secondaryIpRanges": [
+        {
+          "ipCidrRange": "10.90.0.0/16"
+        }
+      ]
+    }
+  ]
+}

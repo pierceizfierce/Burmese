@@ -1,0 +1,19 @@
+[
+  {
+    "network": "projects/atlas-example-lab/global/networks/atlas-vpc",
+    "name": "mock-risk",
+    "direction": "INGRESS",
+    "sourceRanges": [
+      "0.0.0.0/0"
+    ],
+    "allowed": [
+      {
+        "IPProtocol": "tcp",
+        "ports": [
+          "22"
+        ]
+      }
+    ],
+    "priority": 1000
+  }
+]

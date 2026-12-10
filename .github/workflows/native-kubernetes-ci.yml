@@ -1,0 +1,34 @@
+# Native automation CI: local mock/render tests only, no cloud credentials.
+name: Native Kubernetes Python CI
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-python:
+    name: Test native Kubernetes Python tools
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: kubernetes-native
+    steps:
+      - name: Check out reviewed source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.14'
+      - name: Install pinned SDK
+        run: python -m pip install -r requirements.txt
+      - name: Test manifests, API contracts and safety gates
+        run: python -B -m unittest -v
+      - name: Test Azure and GCP cloud-native tools
+        working-directory: cloud-native
+        run: python -B -m unittest -v

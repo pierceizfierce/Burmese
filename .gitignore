@@ -29,3 +29,6 @@ reports/
 private/
 *.log
 .pytest_cache/
+
+# Private interview preparation notes (never publish)
+*[Ii][Nn][Tt][Ee][Rr][Vv][Ii][Ee][Ww]*.[Mm][Dd]

@@ -1,0 +1,18 @@
+{
+  "links": [
+    {
+      "virtualNetwork": {
+        "id": "/subscriptions/11111111-2222-4333-8444-555555555555/resourceGroups/atlas-rg/providers/Microsoft.Network/virtualNetworks/spoke"
+      },
+      "virtualNetworkLinkState": "Completed",
+      "provisioningState": "Succeeded"
+    }
+  ],
+  "record": {
+    "aRecords": [
+      {
+        "ipv4Address": "10.90.10.20"
+      }
+    ]
+  }
+}

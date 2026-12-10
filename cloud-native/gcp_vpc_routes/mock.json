@@ -1,0 +1,9 @@
+[
+  {
+    "network": "https://www.googleapis.com/compute/v1/projects/atlas-example-lab/global/networks/atlas-vpc",
+    "name": "mock-private",
+    "destRange": "10.90.10.0/24",
+    "priority": 1000,
+    "nextHopVpnTunnel": "mock-tunnel"
+  }
+]

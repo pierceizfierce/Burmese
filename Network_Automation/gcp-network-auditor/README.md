@@ -54,7 +54,7 @@ Default routes, external IPs and overlapping isolated VPCs can be intentional. F
 - ipaddress.overlaps(): tests mathematical CIDR intersection; combinations avoids testing each pair twice.
 - main(): explicit source mode, report writing and exit codes.
 
-Read the comments in audit.py alongside INTERVIEW.md. Python's standard library is sufficient for all rule evaluation and offline tests.
+Read the comments in audit.py. Python's standard library is sufficient for all rule evaluation and offline tests.
 
 ## Offline input
 

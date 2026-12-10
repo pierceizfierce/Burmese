@@ -1,0 +1,11 @@
+{
+  "circuitProvisioningState": "Enabled",
+  "serviceProviderProvisioningState": "Provisioned",
+  "provisioningState": "Succeeded",
+  "peerings": [
+    {
+      "peeringType": "AzurePrivatePeering",
+      "state": "Enabled"
+    }
+  ]
+}

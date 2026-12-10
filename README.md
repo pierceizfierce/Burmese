@@ -1,5 +1,11 @@
 # Burmese | Python Network & Infrastructure Automation
 
+## Native Cloud and Kubernetes Automation — Batches 1–6
+
+See the [native automation project catalog](./kubernetes-native) for the new provider/API-backed
+automation, including security documentation, scoped permissions, mock tests, and
+operator-controlled execution. No infrastructure is deployed automatically.
+
 ## Cloud Network Engineering Lab Catalog
 
 Explore [60 new cloud network engineering labs](./cloud-network-labs), organized by
@@ -257,3 +263,8 @@ See [LICENSE.md](./LICENSE.md) for licensing information.
 ## Automated testing
 
 See [GitHub Actions CI](./CI.md) for the offline validation workflow, local test commands and security scope.
+
+
+## Native Azure and GCP diagnostics
+
+See [cloud-native](./cloud-native/) for CLI-backed route, NSG and VPN diagnostics.

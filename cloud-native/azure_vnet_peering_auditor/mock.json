@@ -1,0 +1,8 @@
+[
+  {
+    "name": "mock-spoke",
+    "peeringState": "Connected",
+    "provisioningState": "Succeeded",
+    "allowForwardedTraffic": true
+  }
+]

@@ -1,2 +1,0 @@
-# Interview
-Walk through split-horizon DNS and why different resolvers can legitimately answer differently. Explain NXDOMAIN versus no record versus timeout, why PTR is not automatically forward-confirmed, CNAME versus final A record, and why exact expected sets matter. Describe Azure Private Resolver inbound endpoints and AWS Route 53 Resolver conditional forwarding. Explain why IP reachability does not prove DNS success. This demo is synthetic; live adapter not exercised.

@@ -1,2 +1,0 @@
-# Interview
-Describe HTTP POST authentication versus GET resource inventory, token header, domain and policy UUIDs, expanded results and pagination. Explain why any-source/any-port is a candidate, not a complete reachability assertion, and how network/port groups affect policy evaluation. Explain FMC policy versus FTD installed policy and why deployment is deliberately absent. Mock pagination, failure and rule tests show secure handling of 403 and TLS input; no live API executed.
