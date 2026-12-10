@@ -1,0 +1,5 @@
+{
+  "path_mtu_bytes": 1500,
+  "fragmentation_drops": 0,
+  "icmp_feedback_available": true
+}

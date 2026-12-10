@@ -1,0 +1,5 @@
+{
+  "delivery_lag_seconds": 12,
+  "dropped_events": 0,
+  "encrypted_transport": true
+}

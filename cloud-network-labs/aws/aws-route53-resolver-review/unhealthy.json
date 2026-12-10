@@ -1,0 +1,5 @@
+{
+  "resolver_addresses": 1,
+  "failed_queries": 3,
+  "forwarding_loop": true
+}

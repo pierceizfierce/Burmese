@@ -1,0 +1,5 @@
+{
+  "healthy_backends": 1,
+  "probe_failures": 5,
+  "probe_path_approved": false
+}

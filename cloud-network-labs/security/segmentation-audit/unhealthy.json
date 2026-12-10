@@ -1,0 +1,5 @@
+{
+  "unauthorized_paths": 2,
+  "default_deny": false,
+  "exceptions_reviewed": false
+}

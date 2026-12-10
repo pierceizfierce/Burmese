@@ -1,0 +1,5 @@
+{
+  "independent_paths": 1,
+  "single_points_of_failure": 2,
+  "failover_verified": false
+}
