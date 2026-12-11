@@ -1,4 +1,4 @@
-#Nested Loops: add a loop inside another loop
+# Nested Loops: add a loop inside another loop
 
 
 # (x, y)
@@ -14,7 +14,7 @@
 #         print(f'({x}, {y})') #use a formated string to make it more readable
 #                              #in this it will print (x,y)
 
-numbers = [60,20,60,20,60,20,60,60,60,60,60]
+numbers = [60, 20, 60, 20, 60, 20, 60, 60, 60, 60, 60]
 
 # for item in numbers:
 #     print ("x" * item) #this is one way to get the result, but other languages dont have this feature

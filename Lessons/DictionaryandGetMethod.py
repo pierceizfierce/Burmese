@@ -7,10 +7,12 @@ customer = {
     "Name": "John Smith",
     "Age": 30,
     #    "Age" : 40, #each value pair must be unique. this will overwrite what's there before
-    "Is_verified": True
+    "Is_verified": True,
 }
 print(customer)
-customer["birthday"] = "Jan 1 1985"  # you can add a key value by setting it and defining the variable or default
+customer["birthday"] = (
+    "Jan 1 1985"  # you can add a key value by setting it and defining the variable or default
+)
 print(customer)
 print["age"]  # this is how you call a specific key value. it is case-sensitive.
 print(customer.get("Name"))  # the get method will return "None" instead of error
@@ -29,11 +31,13 @@ digits = {
     "6": "Six",
     "7": "Seven",
     "8": "Eight",
-    "9": "Nine"
+    "9": "Nine",
 }
 output = ""
 for number in phone_number:
-    output += digits.get(number, "!") + " "  # The get() method returns the value of the item with the specified key.
+    output += (
+        digits.get(number, "!") + " "
+    )  # The get() method returns the value of the item with the specified key.
 
 print(output)
 
@@ -44,9 +48,7 @@ print(output)
 
 message = input(">")
 words = message.split(" ")
-emoji = {
-    ":)": ":("
-}
+emoji = {":)": ":("}
 output = ""
 for word in words:
     output += emoji.get(word, word) + " "

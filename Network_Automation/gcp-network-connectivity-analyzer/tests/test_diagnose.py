@@ -26,18 +26,24 @@ class DiagnosticsTests(unittest.TestCase):
 
     def test_dns_failure_skips_layers(self):
         resolver = Mock(side_effect=socket.gaierror())
-        report = d.analyze("app.test", 443, "https", resolver=resolver, connector=self.connect)
+        report = d.analyze(
+            "app.test", 443, "https", resolver=resolver, connector=self.connect
+        )
         self.assertEqual(report["summary"]["SKIP"], 3)
         self.connect.assert_not_called()
 
     def test_tcp_refused(self):
         self.connect.side_effect = ConnectionRefusedError()
-        report = d.analyze("app.test", 443, "https", resolver=self.resolve, connector=self.connect)
+        report = d.analyze(
+            "app.test", 443, "https", resolver=self.resolve, connector=self.connect
+        )
         self.assertEqual(report["summary"]["FAIL"], 1)
         self.assertEqual(report["summary"]["SKIP"], 2)
 
     def test_tcp_success(self):
-        report = d.analyze("app.test", 22, "tcp", resolver=self.resolve, connector=self.connect)
+        report = d.analyze(
+            "app.test", 22, "tcp", resolver=self.resolve, connector=self.connect
+        )
         self.assertEqual(report["summary"]["PASS"], 2)
         self.sock.close.assert_called_once()
 
@@ -45,25 +51,49 @@ class DiagnosticsTests(unittest.TestCase):
         context = Mock()
         context.wrap_socket.side_effect = ssl.SSLCertVerificationError()
         probe = Mock()
-        report = d.analyze("app.test", 443, "https", resolver=self.resolve,
-                           connector=self.connect, context_factory=lambda: context, http_probe=probe)
+        report = d.analyze(
+            "app.test",
+            443,
+            "https",
+            resolver=self.resolve,
+            connector=self.connect,
+            context_factory=lambda: context,
+            http_probe=probe,
+        )
         self.assertEqual(report["summary"]["FAIL"], 1)
         probe.assert_not_called()
-        context.wrap_socket.assert_called_once_with(self.sock, server_hostname="app.test")
+        context.wrap_socket.assert_called_once_with(
+            self.sock, server_hostname="app.test"
+        )
         self.sock.close.assert_called_once()
 
     def test_http_statuses(self):
-        for code, status in [(200, "PASS"), (302, "WARN"), (403, "WARN"), (503, "FAIL")]:
+        for code, status in [
+            (200, "PASS"),
+            (302, "WARN"),
+            (403, "WARN"),
+            (503, "FAIL"),
+        ]:
             with self.subTest(code=code):
-                report = d.analyze("app.test", 80, "http", resolver=self.resolve,
-                                   connector=self.connect, http_probe=lambda *args: code)
+                report = d.analyze(
+                    "app.test",
+                    80,
+                    "http",
+                    resolver=self.resolve,
+                    connector=self.connect,
+                    http_probe=lambda *args: code,
+                )
                 self.assertEqual(report["findings"][-1]["status"], status)
 
     def test_ipv6_and_address_failure(self):
-        resolver = lambda h, p: [(socket.AF_INET6, ("2001:db8::1", p, 0, 0)),
-                                  (socket.AF_INET, ("192.0.2.1", p))]
+        resolver = lambda h, p: [
+            (socket.AF_INET6, ("2001:db8::1", p, 0, 0)),
+            (socket.AF_INET, ("192.0.2.1", p)),
+        ]
         self.connect.side_effect = [TimeoutError(), self.sock]
-        report = d.analyze("app.test", 443, "tcp", resolver=resolver, connector=self.connect)
+        report = d.analyze(
+            "app.test", 443, "tcp", resolver=resolver, connector=self.connect
+        )
         self.assertEqual(report["summary"]["FAIL"], 1)
         self.assertEqual(report["summary"]["PASS"], 2)
 
@@ -80,7 +110,11 @@ class DiagnosticsTests(unittest.TestCase):
                 d.valid_host(host)
 
     def test_report_no_overwrite(self):
-        with TemporaryDirectory() as tmp, redirect_stdout(StringIO()), redirect_stderr(StringIO()):
+        with (
+            TemporaryDirectory() as tmp,
+            redirect_stdout(StringIO()),
+            redirect_stderr(StringIO()),
+        ):
             path = Path(tmp) / "output.json"
             args = ["--demo", "--output", str(path)]
             self.assertEqual(d.main(args), 1)

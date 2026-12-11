@@ -1,5 +1,5 @@
-#Comparison Operators
-#common use is validation error statements
+# Comparison Operators
+# common use is validation error statements
 
 temp = input("what is the current temp? ")
 
@@ -21,10 +21,10 @@ weight = int(input("What is your weight?: "))
 unit = input("(L)bs or (K)gs?: ")
 
 if unit.upper() == "L":
-        converted = weight * .45
-        print(f"You weigh {converted} kgs")
+    converted = weight * 0.45
+    print(f"You weigh {converted} kgs")
 elif unit.upper() == "K":
-        converted = weight / .45
-        print(f"You weigh {converted} lbs")
+    converted = weight / 0.45
+    print(f"You weigh {converted} lbs")
 else:
-        print("You did not enter a proper weight")
+    print("You did not enter a proper weight")

@@ -1,7 +1,8 @@
+"""Learning example: collect credentials without displaying them."""
+
 import getpass
 
-Host =
-sw1 = input("Enter Username: ")
-password1 = getpass.getpass()
-
-print(sw1, password1)
+host = input("Enter lab host: ").strip()
+username = input("Enter username: ").strip()
+getpass.getpass("Password (not stored or printed): ")
+print(f"Input collected for {username} at {host}.")

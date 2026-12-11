@@ -16,14 +16,21 @@ class DiagnosticsTests(unittest.TestCase):
 
     def test_slice_join_and_conditions(self):
         svc = {"metadata": {"name": "web"}}
-        slices = [{"metadata": {"labels": {"kubernetes.io/service-name": "web"}},
-                   "endpoints": [
-                       {"addresses": ["a"]},
-                       {"addresses": ["b"], "conditions": {"ready": False}},
-                       {"addresses": ["c"], "conditions": {"terminating": True}},
-                       {"addresses": []}]} ,
-                  {"metadata": {"labels": {"kubernetes.io/service-name": "other"}},
-                   "endpoints": [{"addresses": ["d"]}]}]
+        slices = [
+            {
+                "metadata": {"labels": {"kubernetes.io/service-name": "web"}},
+                "endpoints": [
+                    {"addresses": ["a"]},
+                    {"addresses": ["b"], "conditions": {"ready": False}},
+                    {"addresses": ["c"], "conditions": {"terminating": True}},
+                    {"addresses": []},
+                ],
+            },
+            {
+                "metadata": {"labels": {"kubernetes.io/service-name": "other"}},
+                "endpoints": [{"addresses": ["d"]}],
+            },
+        ]
         self.assertEqual(d.endpoints(svc, slices), (1, 4, 1))
 
     def test_api_denied_is_unknown_and_redacted(self):
@@ -33,16 +40,25 @@ class DiagnosticsTests(unittest.TestCase):
                 exc.status = 403
                 raise exc
             return d.demo_reader(kind, ns, selector)
+
         r = d.diagnose(fetch, "demo", "demo")
         self.assertGreater(r["summary"]["UNKNOWN"], 0)
         self.assertNotIn("secret-token", json.dumps(r))
-        self.assertTrue(all(f["status"] == "UNKNOWN" for f in r["findings"]
-                            if f["check"] == "service"))
+        self.assertTrue(
+            all(
+                f["status"] == "UNKNOWN"
+                for f in r["findings"]
+                if f["check"] == "service"
+            )
+        )
 
     def test_external_name(self):
         r = {"findings": []}
-        d.service_check(r, {"metadata": {"name": "external"},
-                            "spec": {"type": "ExternalName"}}, None)
+        d.service_check(
+            r,
+            {"metadata": {"name": "external"}, "spec": {"type": "ExternalName"}},
+            None,
+        )
         self.assertEqual(r["findings"][0]["status"], "INFO")
 
     def test_completed_pod(self):
@@ -50,8 +66,11 @@ class DiagnosticsTests(unittest.TestCase):
             if kind == "pods" and ns == "demo":
                 return [{"metadata": {"name": "job"}, "status": {"phase": "Succeeded"}}]
             return d.demo_reader(kind, ns, selector)
+
         r = d.diagnose(fetch, "demo", "demo")
-        self.assertEqual(next(f["status"] for f in r["findings"] if f["resource"] == "job"), "INFO")
+        self.assertEqual(
+            next(f["status"] for f in r["findings"] if f["resource"] == "job"), "INFO"
+        )
 
     def test_pagination_and_scope(self):
         api, client = Mock(), Mock()
@@ -59,15 +78,27 @@ class DiagnosticsTests(unittest.TestCase):
         method = client.CoreV1Api.return_value.list_namespaced_pod
         method.side_effect = [
             SimpleNamespace(items=[1], metadata=SimpleNamespace(_continue="next")),
-            SimpleNamespace(items=[2], metadata=SimpleNamespace(_continue=None))]
+            SimpleNamespace(items=[2], metadata=SimpleNamespace(_continue=None)),
+        ]
         reader = d.KubernetesReader(api, client, 20)
         self.assertEqual(reader("pods", "demo", "app=dns"), [1, 2])
-        self.assertEqual(method.call_args_list[1].kwargs,
-                         dict(namespace="demo", label_selector="app=dns",
-                              limit=500, _request_timeout=(5, 20), _continue="next"))
+        self.assertEqual(
+            method.call_args_list[1].kwargs,
+            dict(
+                namespace="demo",
+                label_selector="app=dns",
+                limit=500,
+                _request_timeout=(5, 20),
+                _continue="next",
+            ),
+        )
 
     def test_report_and_no_overwrite(self):
-        with TemporaryDirectory() as tmp, redirect_stdout(StringIO()), redirect_stderr(StringIO()):
+        with (
+            TemporaryDirectory() as tmp,
+            redirect_stdout(StringIO()),
+            redirect_stderr(StringIO()),
+        ):
             path = Path(tmp) / "out.json"
             args = ["--demo", "--namespace", "demo", "--output", str(path)]
             self.assertEqual(d.main(args), 1)
@@ -86,9 +117,12 @@ class DiagnosticsTests(unittest.TestCase):
             if ns == "kube-system":
                 return []
             return d.demo_reader(kind, ns, selector)
+
         r = d.diagnose(fetch, "demo", "demo")
-        self.assertEqual([f["status"] for f in r["findings"] if f["check"].startswith("dns")],
-                         ["WARN", "WARN"])
+        self.assertEqual(
+            [f["status"] for f in r["findings"] if f["check"].startswith("dns")],
+            ["WARN", "WARN"],
+        )
 
 
 if __name__ == "__main__":

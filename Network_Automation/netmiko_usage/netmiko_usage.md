@@ -43,7 +43,7 @@ device = {
     'device_type': 'cisco_ios',
     'host': 'device_ip_address',
     'username': 'your_username',
-    'password': 'your_password',
+    'password': os.environ["NETWORK_PASSWORD"],
 }
 
 # Connect to the device

@@ -1,4 +1,4 @@
-birth_year = input('birth year: ')
+birth_year = input("birth year: ")
 # print(type(birth_year))
 age = 2023 - int(birth_year)
 # print(type(age))
@@ -17,4 +17,3 @@ print("You weigh", int(weight_in_kg), "kg")
 # print(xyz[-1]) #this will start counting from the end of the string backwards
 # print(xyz[4:10}) #This will skip the first 3 characters and end at the 10th
 # print(xyz[7:]) #this will start at the 7th character and continue til the end of the string
-

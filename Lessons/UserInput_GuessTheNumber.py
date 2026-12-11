@@ -1,8 +1,10 @@
-#How to request input from the user
+# How to request input from the user
 import math  # this imports a module for mathematical calculations. "import"  will show a list of modules available
 
-name = input("what is your name? ") #the "input()" function will ask for something then stor it in memory
-print ("Hi " + name) #you can only use this (+) syntax with strings
+name = input(
+    "what is your name? "
+)  # the "input()" function will ask for something then stor it in memory
+print("Hi " + name)  # you can only use this (+) syntax with strings
 color = input("what is your favorite color? ")
 print(name + "'s favorite color is " + color)
 want_to_play = input("Do you want to play guess the number?")
@@ -19,9 +21,11 @@ if want_to_play == "yes":
     # generating random number between
     # the lower and upper
     x = random.randint(lower, upper)
-    print("\n\tYou've only ",
-          round(math.log(upper - lower + 1, 2)),
-          " chances to guess the integer!\n")
+    print(
+        "\n\tYou've only ",
+        round(math.log(upper - lower + 1, 2)),
+        " chances to guess the integer!\n",
+    )
 
     # Initializing the number of guesses.
     count = 0
@@ -36,8 +40,7 @@ if want_to_play == "yes":
 
         # Condition testing
         if x == guess:
-            print("Congratulations you did it in ",
-                  count, " try")
+            print("Congratulations you did it in ", count, " try")
             # Once guessed, loop will break
             break
         elif x > guess:
@@ -51,4 +54,4 @@ if want_to_play == "yes":
         print("\nThe number is %d" % x)
         print("\tBetter Luck Next time!")
 else:
-    print ("Fine, I didn't want to play anyways! :P ")
+    print("Fine, I didn't want to play anyways! :P ")
