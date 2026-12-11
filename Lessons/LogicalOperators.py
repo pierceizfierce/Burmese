@@ -1,4 +1,3 @@
-
 # #Logical Operators
 #
 # has_high_income = False

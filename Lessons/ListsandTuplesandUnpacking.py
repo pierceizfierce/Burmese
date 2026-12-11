@@ -11,7 +11,7 @@
 # # name [0] = "john"  #this sets the reference to the new reference value
 # # print(name)
 #
-numbers = [100,2,34,40,65,34]
+numbers = [100, 2, 34, 40, 65, 34]
 max = numbers[0]
 for number in numbers:
     if number > max:

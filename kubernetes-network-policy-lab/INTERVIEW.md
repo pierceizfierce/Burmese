@@ -1,2 +1,0 @@
-# Interview
-Explain Pod versus Service, selectors, DNS, ingress and egress isolation, and additive policies. For client->web both source egress and destination ingress must allow it; replies are handled by permitted connection semantics. Direct web->db is denied in the model while app->db is allowed. Compare to NSX DFW: workload identity selectors and distributed enforcement, not identical semantics. Explain securityContext and DNS egress. Be honest: offline manifest/model checks passed, no Kubernetes deployment or actual packet test.

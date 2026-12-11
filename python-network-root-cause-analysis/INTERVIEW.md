@@ -1,2 +1,0 @@
-# Interview
-Describe symptom, scope, timeline and recent changes. Explain why link-down preceding BGP-down suggests an underlay hypothesis, why temporal correlation is not causal proof, why route/ACL/dns/application alternatives remain, and why unrelated or repeated events must not bias prioritization. Discuss targeted checks and expected outcomes, mitigation, rollback and evidence-based RCA. Use the mock to demonstrate engineering judgment without claiming production root cause.

@@ -74,7 +74,6 @@ See rbac/example.yaml for a human-reviewed Kubernetes-native RBAC template. Repl
 - tests/: unit tests
 - rbac/: least-privilege example
 - SECURITY.md: threat model and safe operating practices
-- INTERVIEW.md: study guide and talking points
 - .github/workflows/tests.yml: offline test workflow (runs only after repository publication)
 
 ## Official references

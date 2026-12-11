@@ -29,3 +29,13 @@ reports/
 private/
 *.log
 .pytest_cache/
+
+# Private interview preparation notes (never publish)
+*[Ii][Nn][Tt][Ee][Rr][Vv][Ii][Ee][Ww]*.[Mm][Dd]
+
+# Bare generated plan and kubeconfig files
+tfplan
+kubeconfig
+
+# Local IDE metadata (files remain on disk)
+.idea/

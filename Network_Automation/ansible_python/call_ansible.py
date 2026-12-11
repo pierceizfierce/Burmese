@@ -1,11 +1,11 @@
 import subprocess
 
 # Define the playbook file and inventory file
-playbook_file = 'your_playbook.yml'
-inventory_file = 'your_inventory.ini'
+playbook_file = "your_playbook.yml"
+inventory_file = "your_inventory.ini"
 
 # Build the Ansible command
-ansible_command = f'ansible-playbook -i {inventory_file} {playbook_file}'
+ansible_command = f"ansible-playbook -i {inventory_file} {playbook_file}"
 
 # Execute the Ansible playbook using subprocess
 try:

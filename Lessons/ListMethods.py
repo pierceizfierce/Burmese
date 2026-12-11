@@ -35,7 +35,39 @@
 # print(numbers2)
 #
 
-list_of_numbers = [1, 3, 2, 5, 3, 2, 5, 8, 23, 5, 6, 7, 4, 3, 2, 5, 7, 89, 0, 2, 1, 1, 3, 6, 2, 3, 6, 4, 3, 2, 2, ]
+list_of_numbers = [
+    1,
+    3,
+    2,
+    5,
+    3,
+    2,
+    5,
+    8,
+    23,
+    5,
+    6,
+    7,
+    4,
+    3,
+    2,
+    5,
+    7,
+    89,
+    0,
+    2,
+    1,
+    1,
+    3,
+    6,
+    2,
+    3,
+    6,
+    4,
+    3,
+    2,
+    2,
+]
 uniques = []
 for number in list_of_numbers:
     list_of_numbers.reverse()

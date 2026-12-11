@@ -1,0 +1,23 @@
+{
+  "value": [
+    {
+      "state": "Active",
+      "addressPrefix": [
+        "10.90.0.0/16"
+      ],
+      "source": "VirtualNetworkGateway",
+      "nextHopType": "VirtualNetworkGateway"
+    },
+    {
+      "state": "Active",
+      "addressPrefix": [
+        "10.90.10.0/24"
+      ],
+      "source": "User",
+      "nextHopType": "VirtualAppliance",
+      "nextHopIpAddress": [
+        "10.60.0.4"
+      ]
+    }
+  ]
+}

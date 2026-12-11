@@ -1,19 +1,27 @@
+# Historical live-changing example. Review commands, verify target and obtain approval before execution.
+import os
+import getpass
+
+if os.environ.get("ALLOW_LEGACY_LIVE_CHANGES") != "I_HAVE_REVIEWED_THE_TARGET":
+    raise SystemExit("Live-changing legacy example blocked; review before enabling.")
+
 import time
 import paramiko
 
 # Define switch details
-switch_ip = input(r'what is your switch ip address: ')
-switch_username = input(r'WHat is your username: ')
-switch_password = input(r'What is your password: ')
+switch_ip = input(r"what is your switch ip address: ")
+switch_username = input(r"WHat is your username: ")
+switch_password = getpass.getpass("Switch password: ")
 
-#Variables
+# Variables
 ip = switch_ip
 u = switch_username
 p = switch_password
 
 # SSH into the switch
 ssh = paramiko.SSHClient()
-ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+ssh.load_system_host_keys()
+ssh.set_missing_host_key_policy(paramiko.RejectPolicy())
 
 try:
     ssh.connect(ip, username=u, password=p)
@@ -25,15 +33,15 @@ except paramiko.SSHException as e:
 
 # Create VLANs
 vlan_commands = [
-    'enable',
-    'configure terminal',
-    'vlan 10',
-    'name VLAN10',
-    'exit',
-    'vlan 20',
-    'name VLAN20',
-    'exit',
-    'exit',
+    "enable",
+    "configure terminal",
+    "vlan 10",
+    "name VLAN10",
+    "exit",
+    "vlan 20",
+    "name VLAN20",
+    "exit",
+    "exit",
 ]
 
 for command in vlan_commands:
@@ -42,16 +50,16 @@ for command in vlan_commands:
 
 # Configure IP addresses
 ip_commands = [
-    'enable',
-    'configure terminal',
-    'interface vlan 10',
-    'ip address 192.168.10.1 255.255.255.0',
-    'no shutdown',
-    'exit',
-    'interface vlan 20',
-    'ip address 192.168.20.1 255.255.255.0',
-    'no shutdown',
-    'exit',
+    "enable",
+    "configure terminal",
+    "interface vlan 10",
+    "ip address 192.168.10.1 255.255.255.0",
+    "no shutdown",
+    "exit",
+    "interface vlan 20",
+    "ip address 192.168.20.1 255.255.255.0",
+    "no shutdown",
+    "exit",
 ]
 
 for command in ip_commands:
@@ -60,16 +68,16 @@ for command in ip_commands:
 
 # Configure OSPF
 ospf_commands = [
-    'router ospf [process-id]',
-    'router-id [router-id]',
-    'network [network-address] [wildcard-mask] area [area-id]',  # define other networks if needed
-    'interface [interface-type] [interface-number]',
-    'ip ospf [process-id] area [area-id]',
-    'ip ospf priority [priority]',
-    'ip ospf authentication [message-digest]',  # Authentication (optional)
-    'ip ospf message-digest-key [key-id] md5 [key]',  # Authentication (optional)
-    'exit',
-    'exit',
+    "router ospf [process-id]",
+    "router-id [router-id]",
+    "network [network-address] [wildcard-mask] area [area-id]",  # define other networks if needed
+    "interface [interface-type] [interface-number]",
+    "ip ospf [process-id] area [area-id]",
+    "ip ospf priority [priority]",
+    "ip ospf authentication [message-digest]",  # Authentication (optional)
+    "ip ospf message-digest-key [key-id] md5 [key]",  # Authentication (optional)
+    "exit",
+    "exit",
 ]
 
 for command in ospf_commands:
@@ -77,9 +85,7 @@ for command in ospf_commands:
     time.sleep(1)
 
 # Save Config
-save_config = [
-    'write memory'
-]
+save_config = ["write memory"]
 
 for command in save_config:
     ssh.exec_command(command)

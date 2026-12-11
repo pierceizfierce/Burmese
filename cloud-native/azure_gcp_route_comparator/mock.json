@@ -1,0 +1,16 @@
+{
+  "azure": [
+    {
+      "state": "Active",
+      "addressPrefix": [
+        "10.90.0.0/16"
+      ]
+    }
+  ],
+  "gcp": [
+    {
+      "network": "projects/atlas-example-lab/global/networks/atlas-vpc",
+      "destRange": "10.90.0.0/16"
+    }
+  ]
+}

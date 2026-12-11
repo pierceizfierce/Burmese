@@ -1,0 +1,12 @@
+{
+  "result": {
+    "bgpPeerStatus": [
+      {
+        "status": "UP"
+      },
+      {
+        "status": "DOWN"
+      }
+    ]
+  }
+}

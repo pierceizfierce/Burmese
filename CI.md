@@ -1,4 +1,4 @@
-# GitHub Actions — Python CI
+# GitHub Actions â€” Python CI
 
 The root [workflow](.github/workflows/cloud-network-ci.yml) checks the
 60 offline cloud-network labs. It runs on:
@@ -37,3 +37,20 @@ rejections count as successful negative tests.
 
 Once a successful pull request check exists, configure branch protection
 to require it if desired. Do not bypass required checks.
+
+## Native automation CI
+
+The [native Kubernetes workflow](.github/workflows/native-kubernetes-ci.yml)
+validates the new [native automation projects](./kubernetes-native). It is separate from
+the existing evidence-lab workflow and requires no cloud credentials or live
+deployments. Native provider tests use mocked plans only.
+
+Batch 2 extends native validation to the new cloud and Kubernetes projects. The workflows remain test-only; the VPN and other Terraform tests use mocked providers and no real credentials.
+
+Batch 3 adds DNS/NetworkPolicy/Ingress diagnostics, guarded Ansible rollout and host tests, and five native Terraform roots. GitHub Actions remains limited to mocked plans, offline render and unit tests.
+
+Batch 4 extends offline tests to cloud-native Python tools, new Kubernetes diagnostics, two Terraform roots and Ansible guardrail checks. No live deployments.
+
+Batch 5 extends the cloud diagnostics suite, one native mock Terraform root, and offline Ansible VM, hardening and certificate guardrail tests. No live deployment or probing in CI.
+
+Batch 6 extends the cloud diagnostics suite, one native mock Terraform root, and offline Ansible GCP VM, patch and hybrid topology backup tests. No live deployment or probing in CI.

@@ -6,8 +6,8 @@ import socket
 
 from napalm import get_network_driver
 
-driver = get_network_driver('ios')
-iosvl2 = driver('10.0.0.100', 'pierce', 'pierce1', 1)
+driver = get_network_driver("ios")
+iosvl2 = driver("10.0.0.100", "pierce", "pierce1", 1)
 iosvl2.open()
 
 ios_output = iosvl2.get_mac_address_table()

@@ -1,10 +1,10 @@
-#Modules pt.2 - Generating random values
+# Modules pt.2 - Generating random values
 
-#search python3 module index in google.
+# search python3 module index in google.
 
-#this is a built in module and can be found in: External libraries > python 3.x >
-#> pythonsoftwarefoundation.python 3.x (library root) > Lib
-#PEP (Python Enhancement Proposal, the warnings that pop up) is a guide for best uses in Python
+# this is a built in module and can be found in: External libraries > python 3.x >
+# > pythonsoftwarefoundation.python 3.x (library root) > Lib
+# PEP (Python Enhancement Proposal, the warnings that pop up) is a guide for best uses in Python
 import random
 # # for i in range(3):
 # #     print(random.random())
@@ -25,13 +25,13 @@ import random
 
 ########################################################################################################################
 
+
 class Dice:
     def roll(self):
-        first = random.randint(1,6)
-        second = random.randint(1,6)
+        first = random.randint(1, 6)
+        second = random.randint(1, 6)
         return first, second
 
 
 dice = Dice()
 print(dice.roll())
-

@@ -41,7 +41,7 @@
 
 # Create a driver instance for the device (replace driver and hostname)
 driver = napalm.get_network_driver('eos')
-device = driver(hostname='device_ip_address', username='your_username', password='your_password')
+device = driver(hostname='device_ip_address', username='your_username', password=os.environ["NETWORK_PASSWORD"])
 
 # Open the connection to the device
 device.open()

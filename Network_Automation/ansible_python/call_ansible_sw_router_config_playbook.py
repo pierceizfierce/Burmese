@@ -1,4 +1,5 @@
 import os
+import subprocess
 import tempfile
 import csv
 
@@ -7,15 +8,18 @@ username = input("Enter the username for Cisco devices: ")
 password = input("Enter the password for Cisco devices: ")
 
 # Read switch and router IPs from a CSV file
-ip_file = 'devices.csv'  # Replace 'devices.csv' with the path to your CSV file
+ip_file = "devices.csv"  # Replace 'devices.csv' with the path to your CSV file
 
 # Initialize the inventory string
 inventory = ""
 
-with open(ip_file, 'r') as csvfile:
+with open(ip_file, "r") as csvfile:
     reader = csv.DictReader(csvfile)
     for row in reader:
-        if 'device_type' in row and row['device_type'] in ['switch', 'router']:  # ensure these columns are in the CSV
+        if "device_type" in row and row["device_type"] in [
+            "switch",
+            "router",
+        ]:  # ensure these columns are in the CSV
             inventory += f"[{row['device_type']}\n"
             inventory += f"{row['device_name']} ansible_host={row['ip']} ansible_user={username} ansible_password={password}\n"
 
@@ -59,15 +63,27 @@ playbook = """
 """
 
 # Create temporary inventory and playbook files (same as before)
-with tempfile.NamedTemporaryFile(mode='w', delete=False) as inv_file, tempfile.NamedTemporaryFile(mode='w', delete=False) as pb_file:
+with (
+    tempfile.NamedTemporaryFile(mode="w", delete=False) as inv_file,
+    tempfile.NamedTemporaryFile(mode="w", delete=False) as pb_file,
+):
     inv_file.write(inventory)
     pb_file.write(playbook)
     inventory_file_path = inv_file.name
     playbook_file_path = pb_file.name
 
 # Run the Ansible playbook (same as before)
-os.system(f"ansible-playbook -i {inventory_file_path} {playbook_file_path}")
-
-# Clean up temporary files (same as before)
-os.remove(inventory_file_path)
-os.remove(playbook_file_path)
+try:
+    subprocess.run(
+        [
+            "ansible-playbook",
+            "-i",
+            inventory_file_path,
+            playbook_file_path,
+            "--syntax-check",
+        ],
+        check=True,
+    )
+finally:
+    os.remove(inventory_file_path)
+    os.remove(playbook_file_path)

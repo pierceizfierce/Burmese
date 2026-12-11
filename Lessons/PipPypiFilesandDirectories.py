@@ -1,11 +1,11 @@
-#Files and Directories
+# Files and Directories
 
 from pathlib import Path
 
-#Absolute path: starts from the root directory
-#c:\Program Files\microsoft\
+# Absolute path: starts from the root directory
+# c:\Program Files\microsoft\
 
-#Realtive Path: a path starting from the current directory in python
+# Realtive Path: a path starting from the current directory in python
 
 # path = Path("Ecommerce")
 # path.exists()
@@ -16,15 +16,13 @@ from pathlib import Path
 # path.rmdir()
 
 path = Path()
-#you can find all the files and directories in a given path
+# you can find all the files and directories in a given path
 # for file in path.glob('*.*'): #this gets all the files in the current directory
 # for file in path.glob("*"): #this gets the files and directories
 #     print(file)
 
 ########################################################################################################################
 
-#pip and pypi
-#Pypi is Python Package Index - pypi.org
-#Make sure python and pycharm are up to date
-
-
+# pip and pypi
+# Pypi is Python Package Index - pypi.org
+# Make sure python and pycharm are up to date

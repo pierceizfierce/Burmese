@@ -1,3 +1,7 @@
+# Historical plaintext protocol demonstration: intentionally disabled.
+# Telnet exposes credentials and traffic; use verified SSH instead.
+raise SystemExit("Historical Telnet demo disabled; use SSH.")
+
 # For some reason it hangs in PyCharm but works if ran outside this IDE
 # This is for a switch, use to create baseline template
 # Configure basics: user, enable pass, line vty, and ip on vlan
@@ -13,14 +17,16 @@ password = getpass.getpass()
 tn = telnetlib.Telnet(HOST)
 
 tn.read_until(b"Username: ")  # ensure you are using correct prompt
-tn.write(user.encode('ascii') + b"\n")
+tn.write(user.encode("ascii") + b"\n")
 
 if password:
     tn.read_until(b"Password: ")
-    tn.write(password.encode('ascii') + b"\n")
+    tn.write(password.encode("ascii") + b"\n")
 
 tn.write(b"enable\n")
-tn.write(__import__("os").environ["LAB_ENABLE_PASSWORD"] .encode("utf-8") + b"\n")  # DO NOT HARDCODE PASSWORD
+tn.write(
+    __import__("os").environ["LAB_ENABLE_PASSWORD"].encode("utf-8") + b"\n"
+)  # DO NOT HARDCODE PASSWORD
 tn.write(b"conf t\n")
 
 # use these individual CMDs for single changes
@@ -37,4 +43,4 @@ tn.write(b"exit\n")
 tn.write(b"wr me\n")
 tn.write(b"end\n")
 
-print(tn.read_all().decode('ascii'))
+print(tn.read_all().decode("ascii"))
