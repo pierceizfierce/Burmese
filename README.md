@@ -257,8 +257,3 @@ See [LICENSE.md](./LICENSE.md) for licensing information.
 ## Automated testing
 
 See [GitHub Actions CI](./CI.md) for the offline validation workflow, local test commands and security scope.
-
-## Recovered monitoring projects
-
-- [Network Interface Health Monitor](./network-interface-health-monitor)
-- [Hybrid Network Health Monitor](./hybrid-network-health-monitor)
