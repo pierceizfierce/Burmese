@@ -36,3 +36,6 @@ private/
 # Bare generated plan and kubeconfig files
 tfplan
 kubeconfig
+
+# Local IDE metadata (files remain on disk)
+.idea/
