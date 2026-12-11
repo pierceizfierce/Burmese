@@ -1,0 +1,65 @@
+{
+  "timestamp": "2026-12-09T12:00:00Z",
+  "paths": [
+    {
+      "id": "azure-gcp-primary",
+      "endpoints": {
+        "azure-primary": {
+          "timestamp": "2026-12-09T12:00:00Z",
+          "vpn": "up",
+          "bgp": "established"
+        },
+        "gcp-primary": {
+          "timestamp": "2026-12-09T12:00:00Z",
+          "vpn": "up",
+          "bgp": "established"
+        }
+      },
+      "probe": {
+        "timestamp": "2026-12-09T12:00:00Z",
+        "latency_ms": 35,
+        "loss_percent": 0
+      }
+    },
+    {
+      "id": "azure-gcp-secondary",
+      "endpoints": {
+        "azure-secondary": {
+          "timestamp": "2026-12-09T12:00:00Z",
+          "vpn": "up",
+          "bgp": "established"
+        },
+        "gcp-secondary": {
+          "timestamp": "2026-12-09T12:00:00Z",
+          "vpn": "up",
+          "bgp": "established"
+        }
+      },
+      "probe": {
+        "timestamp": "2026-12-09T12:00:00Z",
+        "latency_ms": 35,
+        "loss_percent": 0
+      }
+    },
+    {
+      "id": "azure-branch",
+      "endpoints": {
+        "azure-branch": {
+          "timestamp": "2026-12-09T12:00:00Z",
+          "vpn": "up",
+          "bgp": "established"
+        },
+        "branch-router": {
+          "timestamp": "2026-12-09T12:00:00Z",
+          "vpn": "up",
+          "bgp": "established"
+        }
+      },
+      "probe": {
+        "timestamp": "2026-12-09T12:00:00Z",
+        "latency_ms": 35,
+        "loss_percent": 0
+      }
+    }
+  ]
+}

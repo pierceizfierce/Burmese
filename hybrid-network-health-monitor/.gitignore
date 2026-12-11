@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+reports/
+report*.json
+current.json
+telemetry.json
+*-samples.json
+approved-*.json
+credentials*.json

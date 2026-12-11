@@ -1,0 +1,96 @@
+[
+  {
+    "timestamp": "2026-12-09T12:01:00Z",
+    "interval_seconds": 60.0,
+    "interfaces": [
+      {
+        "device": "192.0.2.11",
+        "ifindex": 1,
+        "name": "GigabitEthernet1/0/1",
+        "metrics": {
+          "in_bps": 900000000.0,
+          "in_utilization_pct": 90.0,
+          "out_bps": 0.0,
+          "out_utilization_pct": 0.0,
+          "in_errors_per_second": 2.0,
+          "out_errors_per_second": 0.0,
+          "in_discards_per_second": 0.0,
+          "out_discards_per_second": 15.0
+        },
+        "findings": [
+          {
+            "status": "WARN",
+            "code": "HIGH_UTILIZATION",
+            "detail": "in utilization 90.0% >= threshold."
+          },
+          {
+            "status": "WARN",
+            "code": "ERROR_RATE",
+            "detail": "in_errors: 2.00/s >= threshold; inspect interface and queue counters."
+          },
+          {
+            "status": "WARN",
+            "code": "DISCARD_RATE",
+            "detail": "out_discards: 15.00/s >= threshold; inspect interface and queue counters."
+          }
+        ]
+      },
+      {
+        "device": "192.0.2.11",
+        "ifindex": 3,
+        "name": "GigabitEthernet1/0/3",
+        "metrics": {
+          "in_bps": 10000000.0,
+          "in_utilization_pct": 1.0,
+          "out_bps": 0.0,
+          "out_utilization_pct": 0.0,
+          "in_errors_per_second": 0.0,
+          "out_errors_per_second": 0.0,
+          "in_discards_per_second": 0.0,
+          "out_discards_per_second": 0.0
+        },
+        "findings": [
+          {
+            "status": "HEALTHY",
+            "code": "OK",
+            "detail": "No configured threshold or state violation observed."
+          }
+        ]
+      },
+      {
+        "device": "192.0.2.12",
+        "ifindex": 2,
+        "name": "GigabitEthernet0/0/0",
+        "metrics": {
+          "in_bps": 0.0,
+          "in_utilization_pct": 0.0,
+          "out_bps": 0.0,
+          "out_utilization_pct": 0.0,
+          "in_errors_per_second": 0.0,
+          "out_errors_per_second": 0.0,
+          "in_discards_per_second": 0.0,
+          "out_discards_per_second": 0.0
+        },
+        "findings": [
+          {
+            "status": "CRITICAL",
+            "code": "LINK_DOWN",
+            "detail": "Admin up but operational state is not up; inspect physical/L2 path."
+          },
+          {
+            "status": "WARN",
+            "code": "STATE_TRANSITION",
+            "detail": "Operational state changed between snapshots; not a measured flap count."
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "HEALTHY": 1,
+      "INFO": 0,
+      "WARN": 4,
+      "CRITICAL": 1,
+      "UNKNOWN": 0
+    }
+  }
+]

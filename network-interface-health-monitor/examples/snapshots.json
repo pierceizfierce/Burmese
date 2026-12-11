@@ -1,0 +1,120 @@
+[
+  {
+    "timestamp": "2026-12-09T12:00:00Z",
+    "interfaces": [
+      {
+        "device": "192.0.2.11",
+        "ifindex": 1,
+        "name": "GigabitEthernet1/0/1",
+        "speed_bps": 1000000000,
+        "admin": "up",
+        "oper": "up",
+        "boot_id": "mock-boot-1",
+        "discontinuity": 0,
+        "counters": {
+          "in_octets": 100000000000,
+          "out_octets": 80000000000,
+          "in_errors": 10,
+          "out_errors": 0,
+          "in_discards": 0,
+          "out_discards": 0
+        }
+      },
+      {
+        "device": "192.0.2.12",
+        "ifindex": 2,
+        "name": "GigabitEthernet0/0/0",
+        "speed_bps": 1000000000,
+        "admin": "up",
+        "oper": "up",
+        "boot_id": "mock-boot-1",
+        "discontinuity": 0,
+        "counters": {
+          "in_octets": 100000000000,
+          "out_octets": 80000000000,
+          "in_errors": 10,
+          "out_errors": 0,
+          "in_discards": 0,
+          "out_discards": 0
+        }
+      },
+      {
+        "device": "192.0.2.11",
+        "ifindex": 3,
+        "name": "GigabitEthernet1/0/3",
+        "speed_bps": 1000000000,
+        "admin": "up",
+        "oper": "up",
+        "boot_id": "mock-boot-1",
+        "discontinuity": 0,
+        "counters": {
+          "in_octets": 100000000000,
+          "out_octets": 80000000000,
+          "in_errors": 10,
+          "out_errors": 0,
+          "in_discards": 0,
+          "out_discards": 0
+        }
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-09T12:01:00Z",
+    "interfaces": [
+      {
+        "device": "192.0.2.11",
+        "ifindex": 1,
+        "name": "GigabitEthernet1/0/1",
+        "speed_bps": 1000000000,
+        "admin": "up",
+        "oper": "up",
+        "boot_id": "mock-boot-1",
+        "discontinuity": 0,
+        "counters": {
+          "in_octets": 106750000000,
+          "out_octets": 80000000000,
+          "in_errors": 130,
+          "out_errors": 0,
+          "in_discards": 0,
+          "out_discards": 900
+        }
+      },
+      {
+        "device": "192.0.2.12",
+        "ifindex": 2,
+        "name": "GigabitEthernet0/0/0",
+        "speed_bps": 1000000000,
+        "admin": "up",
+        "oper": "down",
+        "boot_id": "mock-boot-1",
+        "discontinuity": 0,
+        "counters": {
+          "in_octets": 100000000000,
+          "out_octets": 80000000000,
+          "in_errors": 10,
+          "out_errors": 0,
+          "in_discards": 0,
+          "out_discards": 0
+        }
+      },
+      {
+        "device": "192.0.2.11",
+        "ifindex": 3,
+        "name": "GigabitEthernet1/0/3",
+        "speed_bps": 1000000000,
+        "admin": "up",
+        "oper": "up",
+        "boot_id": "mock-boot-1",
+        "discontinuity": 0,
+        "counters": {
+          "in_octets": 100075000000,
+          "out_octets": 80000000000,
+          "in_errors": 10,
+          "out_errors": 0,
+          "in_discards": 0,
+          "out_discards": 0
+        }
+      }
+    ]
+  }
+]

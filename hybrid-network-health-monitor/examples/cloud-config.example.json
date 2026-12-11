@@ -1,0 +1,119 @@
+{
+  "paths": [
+    {
+      "id": "azure-gcp-primary",
+      "domains": [
+        "azure",
+        "gcp"
+      ],
+      "endpoints": [
+        "azure-primary",
+        "gcp-primary"
+      ]
+    },
+    {
+      "id": "azure-gcp-secondary",
+      "domains": [
+        "azure",
+        "gcp"
+      ],
+      "endpoints": [
+        "azure-secondary",
+        "gcp-secondary"
+      ]
+    },
+    {
+      "id": "azure-branch",
+      "domains": [
+        "azure",
+        "onprem"
+      ],
+      "endpoints": [
+        "azure-branch",
+        "branch-router"
+      ]
+    }
+  ],
+  "redundancy_groups": [
+    {
+      "id": "azure-gcp-ha",
+      "paths": [
+        "azure-gcp-primary",
+        "azure-gcp-secondary"
+      ]
+    }
+  ],
+  "max_age_seconds": 300,
+  "latency_warn_ms": 100,
+  "loss_warn_percent": 2,
+  "confirmations": 2,
+  "mock_inventory": {
+    "azure_bgp": "169.254.21.1",
+    "gcp_bgp": "169.254.21.2",
+    "branch_bgp": "169.254.21.6",
+    "asns": [
+      65515,
+      64514,
+      64520
+    ],
+    "azure_prefix": "10.20.0.0/16",
+    "gcp_prefix": "10.30.0.0/16",
+    "branch_prefix": "10.10.0.0/16"
+  },
+  "azure_subscription": "11111111-2222-4333-8444-555555555555",
+  "cloud_endpoints": {
+    "azure-primary": {
+      "provider": "azure",
+      "subscription": "11111111-2222-4333-8444-555555555555",
+      "resource_group": "atlas-network-rg",
+      "connection": "atlas-primary-connection",
+      "gateway": "atlas-vpn-gateway",
+      "tunnel": "atlas-primary-tunnel",
+      "local_ip": "169.254.21.1",
+      "peer_ip": "169.254.21.2"
+    },
+    "azure-secondary": {
+      "provider": "azure",
+      "subscription": "11111111-2222-4333-8444-555555555555",
+      "resource_group": "atlas-network-rg",
+      "connection": "atlas-secondary-connection",
+      "gateway": "atlas-vpn-gateway",
+      "tunnel": "atlas-secondary-tunnel",
+      "local_ip": "169.254.22.1",
+      "peer_ip": "169.254.22.2"
+    },
+    "azure-branch": {
+      "provider": "azure",
+      "subscription": "11111111-2222-4333-8444-555555555555",
+      "resource_group": "atlas-network-rg",
+      "connection": "atlas-branch-connection",
+      "gateway": "atlas-vpn-gateway",
+      "tunnel": "atlas-branch-tunnel",
+      "local_ip": "169.254.21.5",
+      "peer_ip": "169.254.21.6"
+    },
+    "gcp-primary": {
+      "provider": "gcp",
+      "project": "atlas-network-lab",
+      "region": "us-central1",
+      "router": "atlas-cloud-router",
+      "tunnel": "atlas-azure-primary",
+      "peer_name": "atlas-peer-primary",
+      "local_ip": "169.254.21.2",
+      "peer_ip": "169.254.21.1"
+    },
+    "gcp-secondary": {
+      "provider": "gcp",
+      "project": "atlas-network-lab",
+      "region": "us-central1",
+      "router": "atlas-cloud-router",
+      "tunnel": "atlas-azure-secondary",
+      "peer_name": "atlas-peer-secondary",
+      "local_ip": "169.254.22.2",
+      "peer_ip": "169.254.22.1"
+    }
+  },
+  "external_endpoints": [
+    "branch-router"
+  ]
+}
