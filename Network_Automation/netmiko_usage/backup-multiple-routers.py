@@ -1,3 +1,5 @@
+import os
+from pathlib import Path
 # SSH to Multiple Devices from devices file
 from netmiko import ConnectHandler
 
@@ -6,13 +8,13 @@ with open("../source_lists/devices.txt") as routers:
         Router = {
             "device_type": "cisco_ios",
             "ip": IP,
-            "username": "roger",
+            "username": os.environ["NETWORK_USERNAME"],
             "password": __import__("os").environ[
                 "LAB_NETWORK_AUTOMATION_NETMIKO_USAGE_BACKUP_MULTIPLE_ROUTERS_PY_PASSWORD_10"
             ],
         }
 
-        net_connect = ConnectHandler(**Router)
+        net_connect = ConnectHandler(**Router, ssh_strict=True, system_host_keys=True)
 
         hostname = net_connect.send_command("show run | i host")
         hostname.split(" ")
@@ -20,9 +22,7 @@ with open("../source_lists/devices.txt") as routers:
         print("Backing up " + device)
 
         filename = (
-            "/home/roger/python-scripts-for-network-engineers/backups/"
-            + device
-            + ".txt"
+            str(Path(os.environ["NETWORK_BACKUP_DIR"]) / (Path(device).name + ".txt"))
         )
         # to save backup to same folder as script use below line and comment out above line
         # filename = device + '.txt'

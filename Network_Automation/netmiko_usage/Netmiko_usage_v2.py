@@ -9,7 +9,7 @@ iosv_l2 = {
     ],  # DO NOT HARDCODE PASSWORDS
 }
 
-net_connect = ConnectHandler(**iosv_l2)
+net_connect = ConnectHandler(**iosv_l2, ssh_strict=True, system_host_keys=True)
 output = net_connect.send_command("show ip int brief")
 print(output)
 

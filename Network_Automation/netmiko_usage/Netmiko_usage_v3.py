@@ -28,7 +28,7 @@ iosv3_l2 = {
 all_devices = [iosv1_l2, iosv2_l2, iosv3_l2]
 
 for devices in all_devices:
-    net_connect = ConnectHandler(**devices)
+    net_connect = ConnectHandler(**devices, ssh_strict=True, system_host_keys=True)
     # output = net_connect.send_command('show ip int brief')
     # print(output)
 

@@ -11,7 +11,7 @@ CSR = {
     "username": username,
 }
 
-net_connect = ConnectHandler(**CSR)
+net_connect = ConnectHandler(**CSR, ssh_strict=True, system_host_keys=True)
 
 print("-" * 79)
 print("Saving Config ")

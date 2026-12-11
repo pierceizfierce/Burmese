@@ -14,7 +14,7 @@ for index, row in df.iterrows():
     }
 
     # Connect to the device
-    connection = ConnectHandler(**device_info)
+    connection = ConnectHandler(**device_info, ssh_strict=True, system_host_keys=True)
 
     # Send configuration commands
     config_commands = [

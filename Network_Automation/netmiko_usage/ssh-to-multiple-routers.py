@@ -12,7 +12,7 @@ with open("../source_lists/devices.txt") as routers:
             ],
         }
 
-        net_connect = ConnectHandler(**Router)
+        net_connect = ConnectHandler(**Router, ssh_strict=True, system_host_keys=True)
 
         print("Connecting to " + IP)
         print("-" * 79)

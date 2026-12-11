@@ -25,7 +25,7 @@ def write_to_excel(file_list, output_file):
 
 
 if __name__ == "__main__":
-    directory = r"C:\Users\dpierce\Desktop"
+    directory = os.environ["MEDIA_SEARCH_DIRECTORY"]
     # Replace above with the directory path you want to search in
     search_word = "p"
     # Replace above with the word you want to search for

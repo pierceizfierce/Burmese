@@ -23,3 +23,14 @@ Install only the packages needed by the script in a separate virtual environment
 These legacy optional integrations were not live-tested and their complete
 version compatibility is not certified. Modern documented projects have their
 own requirements and offline test suites. Prefer those scoped dependencies.
+
+## Legacy local-path hardening
+
+The backup examples use NETWORK_USERNAME and NETWORK_BACKUP_DIR; the single-router
+example additionally uses NETWORK_DEVICE_HOST. Create a protected local backup
+directory before running; running configurations may contain sensitive material
+and must never be committed or uploaded. The historical configuration examples
+require NETWORK_DEVICE_1_HOST through NETWORK_DEVICE_6_HOST and their explicit
+NETWORK_CONFIG_FILE or NETWORK_CORE_CONFIG_FILE / NETWORK_ACCESS_CONFIG_FILE
+inputs. The media search example uses MEDIA_SEARCH_DIRECTORY. These variables
+are deliberately not populated by the repository.

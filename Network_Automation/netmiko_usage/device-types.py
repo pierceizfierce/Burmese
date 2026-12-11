@@ -12,5 +12,5 @@ cisco1 = {
     ],
 }
 
-net_connect = ConnectHandler(**cisco1)
+net_connect = ConnectHandler(**cisco1, ssh_strict=True, system_host_keys=True)
 net_connect.disconnect()

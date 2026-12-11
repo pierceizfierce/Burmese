@@ -1,5 +1,5 @@
 # import os
-import TODO
+# Historical unfinished example; no executable rename operation.
 
 # def rename_and_append_music_video(filename):
 #     # Check if the file exists
@@ -40,8 +40,8 @@ import TODO
 #     else:
 #         print("File does not exist.")
 #
-# # Replace 'C:\Users\YourUsername\Desktop\your_file_name.extension' with the full path to your file
-# file_to_rename = r'C:\Users\dpierce\Desktop\9a7dee7c-bb70-4375-b4cd-ed3e234301b5.pdf'
+# # Replace 'example-media-file.mp4' with the full path to your file
+# file_to_rename = r'example-media-file.mp4'
 #
 # rename_and_append_music_video(file_to_rename)
 

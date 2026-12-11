@@ -11,7 +11,7 @@ CSR = {
 }
 
 # Next establish the SSH connection
-net_connect = ConnectHandler(**CSR)
+net_connect = ConnectHandler(**CSR, ssh_strict=True, system_host_keys=True)
 
 # Then send the command and print the output
 output = net_connect.send_command("show ip int brief")
