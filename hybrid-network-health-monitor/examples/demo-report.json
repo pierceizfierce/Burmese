@@ -1,0 +1,430 @@
+[
+  {
+    "timestamp": "2026-12-09T12:00:00Z",
+    "sample_epoch": 1796817600.0,
+    "paths": [
+      {
+        "id": "azure-gcp-primary",
+        "domains": [
+          "azure",
+          "gcp"
+        ],
+        "findings": [],
+        "metrics": {
+          "loss_percent": 0,
+          "latency_ms": 35
+        },
+        "status": "HEALTHY"
+      },
+      {
+        "id": "azure-gcp-secondary",
+        "domains": [
+          "azure",
+          "gcp"
+        ],
+        "findings": [],
+        "metrics": {
+          "loss_percent": 0,
+          "latency_ms": 35
+        },
+        "status": "HEALTHY"
+      },
+      {
+        "id": "azure-branch",
+        "domains": [
+          "azure",
+          "onprem"
+        ],
+        "findings": [],
+        "metrics": {
+          "loss_percent": 0,
+          "latency_ms": 35
+        },
+        "status": "HEALTHY"
+      }
+    ],
+    "groups": [
+      {
+        "id": "azure-gcp-ha",
+        "status": "HEALTHY",
+        "members": {
+          "HEALTHY": 2,
+          "DEGRADED": 0,
+          "CRITICAL": 0,
+          "UNKNOWN": 0
+        }
+      }
+    ],
+    "events": []
+  },
+  {
+    "timestamp": "2026-12-09T12:01:00Z",
+    "sample_epoch": 1796817660.0,
+    "paths": [
+      {
+        "id": "azure-gcp-primary",
+        "domains": [
+          "azure",
+          "gcp"
+        ],
+        "findings": [],
+        "metrics": {
+          "loss_percent": 0,
+          "latency_ms": 35
+        },
+        "status": "HEALTHY"
+      },
+      {
+        "id": "azure-gcp-secondary",
+        "domains": [
+          "azure",
+          "gcp"
+        ],
+        "findings": [],
+        "metrics": {
+          "loss_percent": 0,
+          "latency_ms": 35
+        },
+        "status": "HEALTHY"
+      },
+      {
+        "id": "azure-branch",
+        "domains": [
+          "azure",
+          "onprem"
+        ],
+        "findings": [],
+        "metrics": {
+          "loss_percent": 0,
+          "latency_ms": 35
+        },
+        "status": "HEALTHY"
+      }
+    ],
+    "groups": [
+      {
+        "id": "azure-gcp-ha",
+        "status": "HEALTHY",
+        "members": {
+          "HEALTHY": 2,
+          "DEGRADED": 0,
+          "CRITICAL": 0,
+          "UNKNOWN": 0
+        }
+      }
+    ],
+    "events": [
+      {
+        "path": "azure-gcp-primary",
+        "from": "UNCONFIRMED",
+        "to": "HEALTHY"
+      },
+      {
+        "path": "azure-gcp-secondary",
+        "from": "UNCONFIRMED",
+        "to": "HEALTHY"
+      },
+      {
+        "path": "azure-branch",
+        "from": "UNCONFIRMED",
+        "to": "HEALTHY"
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-09T12:02:00Z",
+    "sample_epoch": 1796817720.0,
+    "paths": [
+      {
+        "id": "azure-gcp-primary",
+        "domains": [
+          "azure",
+          "gcp"
+        ],
+        "findings": [],
+        "metrics": {
+          "loss_percent": 0,
+          "latency_ms": 35
+        },
+        "status": "HEALTHY"
+      },
+      {
+        "id": "azure-gcp-secondary",
+        "domains": [
+          "azure",
+          "gcp"
+        ],
+        "findings": [
+          {
+            "status": "CRITICAL",
+            "detail": "gcp-secondary: VPN down."
+          },
+          {
+            "status": "CRITICAL",
+            "detail": "gcp-secondary: BGP down."
+          },
+          {
+            "status": "CRITICAL",
+            "detail": "Probe reported complete loss; validate path and responder."
+          }
+        ],
+        "metrics": {
+          "loss_percent": 100
+        },
+        "status": "CRITICAL"
+      },
+      {
+        "id": "azure-branch",
+        "domains": [
+          "azure",
+          "onprem"
+        ],
+        "findings": [
+          {
+            "status": "DEGRADED",
+            "detail": "Probe packet loss above threshold."
+          },
+          {
+            "status": "DEGRADED",
+            "detail": "Probe round-trip latency above threshold."
+          }
+        ],
+        "metrics": {
+          "loss_percent": 3,
+          "latency_ms": 140
+        },
+        "status": "DEGRADED"
+      }
+    ],
+    "groups": [
+      {
+        "id": "azure-gcp-ha",
+        "status": "DEGRADED",
+        "members": {
+          "HEALTHY": 1,
+          "DEGRADED": 0,
+          "CRITICAL": 1,
+          "UNKNOWN": 0
+        }
+      }
+    ],
+    "events": []
+  },
+  {
+    "timestamp": "2026-12-09T12:03:00Z",
+    "sample_epoch": 1796817780.0,
+    "paths": [
+      {
+        "id": "azure-gcp-primary",
+        "domains": [
+          "azure",
+          "gcp"
+        ],
+        "findings": [],
+        "metrics": {
+          "loss_percent": 0,
+          "latency_ms": 35
+        },
+        "status": "HEALTHY"
+      },
+      {
+        "id": "azure-gcp-secondary",
+        "domains": [
+          "azure",
+          "gcp"
+        ],
+        "findings": [
+          {
+            "status": "CRITICAL",
+            "detail": "gcp-secondary: VPN down."
+          },
+          {
+            "status": "CRITICAL",
+            "detail": "gcp-secondary: BGP down."
+          },
+          {
+            "status": "CRITICAL",
+            "detail": "Probe reported complete loss; validate path and responder."
+          }
+        ],
+        "metrics": {
+          "loss_percent": 100
+        },
+        "status": "CRITICAL"
+      },
+      {
+        "id": "azure-branch",
+        "domains": [
+          "azure",
+          "onprem"
+        ],
+        "findings": [
+          {
+            "status": "DEGRADED",
+            "detail": "Probe packet loss above threshold."
+          },
+          {
+            "status": "DEGRADED",
+            "detail": "Probe round-trip latency above threshold."
+          }
+        ],
+        "metrics": {
+          "loss_percent": 3,
+          "latency_ms": 140
+        },
+        "status": "DEGRADED"
+      }
+    ],
+    "groups": [
+      {
+        "id": "azure-gcp-ha",
+        "status": "DEGRADED",
+        "members": {
+          "HEALTHY": 1,
+          "DEGRADED": 0,
+          "CRITICAL": 1,
+          "UNKNOWN": 0
+        }
+      }
+    ],
+    "events": [
+      {
+        "path": "azure-gcp-secondary",
+        "from": "HEALTHY",
+        "to": "CRITICAL"
+      },
+      {
+        "path": "azure-branch",
+        "from": "HEALTHY",
+        "to": "DEGRADED"
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-09T12:04:00Z",
+    "sample_epoch": 1796817840.0,
+    "paths": [
+      {
+        "id": "azure-gcp-primary",
+        "domains": [
+          "azure",
+          "gcp"
+        ],
+        "findings": [],
+        "metrics": {
+          "loss_percent": 0,
+          "latency_ms": 35
+        },
+        "status": "HEALTHY"
+      },
+      {
+        "id": "azure-gcp-secondary",
+        "domains": [
+          "azure",
+          "gcp"
+        ],
+        "findings": [],
+        "metrics": {
+          "loss_percent": 0,
+          "latency_ms": 35
+        },
+        "status": "HEALTHY"
+      },
+      {
+        "id": "azure-branch",
+        "domains": [
+          "azure",
+          "onprem"
+        ],
+        "findings": [],
+        "metrics": {
+          "loss_percent": 0,
+          "latency_ms": 35
+        },
+        "status": "HEALTHY"
+      }
+    ],
+    "groups": [
+      {
+        "id": "azure-gcp-ha",
+        "status": "HEALTHY",
+        "members": {
+          "HEALTHY": 2,
+          "DEGRADED": 0,
+          "CRITICAL": 0,
+          "UNKNOWN": 0
+        }
+      }
+    ],
+    "events": []
+  },
+  {
+    "timestamp": "2026-12-09T12:05:00Z",
+    "sample_epoch": 1796817900.0,
+    "paths": [
+      {
+        "id": "azure-gcp-primary",
+        "domains": [
+          "azure",
+          "gcp"
+        ],
+        "findings": [],
+        "metrics": {
+          "loss_percent": 0,
+          "latency_ms": 35
+        },
+        "status": "HEALTHY"
+      },
+      {
+        "id": "azure-gcp-secondary",
+        "domains": [
+          "azure",
+          "gcp"
+        ],
+        "findings": [],
+        "metrics": {
+          "loss_percent": 0,
+          "latency_ms": 35
+        },
+        "status": "HEALTHY"
+      },
+      {
+        "id": "azure-branch",
+        "domains": [
+          "azure",
+          "onprem"
+        ],
+        "findings": [],
+        "metrics": {
+          "loss_percent": 0,
+          "latency_ms": 35
+        },
+        "status": "HEALTHY"
+      }
+    ],
+    "groups": [
+      {
+        "id": "azure-gcp-ha",
+        "status": "HEALTHY",
+        "members": {
+          "HEALTHY": 2,
+          "DEGRADED": 0,
+          "CRITICAL": 0,
+          "UNKNOWN": 0
+        }
+      }
+    ],
+    "events": [
+      {
+        "path": "azure-gcp-secondary",
+        "from": "CRITICAL",
+        "to": "HEALTHY"
+      },
+      {
+        "path": "azure-branch",
+        "from": "DEGRADED",
+        "to": "HEALTHY"
+      }
+    ]
+  }
+]

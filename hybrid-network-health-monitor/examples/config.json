@@ -1,0 +1,63 @@
+{
+  "paths": [
+    {
+      "id": "azure-gcp-primary",
+      "domains": [
+        "azure",
+        "gcp"
+      ],
+      "endpoints": [
+        "azure-primary",
+        "gcp-primary"
+      ]
+    },
+    {
+      "id": "azure-gcp-secondary",
+      "domains": [
+        "azure",
+        "gcp"
+      ],
+      "endpoints": [
+        "azure-secondary",
+        "gcp-secondary"
+      ]
+    },
+    {
+      "id": "azure-branch",
+      "domains": [
+        "azure",
+        "onprem"
+      ],
+      "endpoints": [
+        "azure-branch",
+        "branch-router"
+      ]
+    }
+  ],
+  "redundancy_groups": [
+    {
+      "id": "azure-gcp-ha",
+      "paths": [
+        "azure-gcp-primary",
+        "azure-gcp-secondary"
+      ]
+    }
+  ],
+  "max_age_seconds": 300,
+  "latency_warn_ms": 100,
+  "loss_warn_percent": 2,
+  "confirmations": 2,
+  "mock_inventory": {
+    "azure_bgp": "169.254.21.1",
+    "gcp_bgp": "169.254.21.2",
+    "branch_bgp": "169.254.21.6",
+    "asns": [
+      65515,
+      64514,
+      64520
+    ],
+    "azure_prefix": "10.20.0.0/16",
+    "gcp_prefix": "10.30.0.0/16",
+    "branch_prefix": "10.10.0.0/16"
+  }
+}

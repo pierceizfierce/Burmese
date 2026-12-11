@@ -1,0 +1,15 @@
+# TYPE hybrid_path_state gauge
+hybrid_path_state{path="azure-gcp-primary"} 0
+hybrid_path_state{path="azure-gcp-secondary"} 2
+hybrid_path_state{path="azure-branch"} 1
+# TYPE hybrid_sample_timestamp_seconds gauge
+hybrid_sample_timestamp_seconds{path="azure-gcp-primary"} 1796817720.0
+hybrid_sample_timestamp_seconds{path="azure-gcp-secondary"} 1796817720.0
+hybrid_sample_timestamp_seconds{path="azure-branch"} 1796817720.0
+# TYPE hybrid_path_latency_ms gauge
+hybrid_path_latency_ms{path="azure-gcp-primary"} 35
+hybrid_path_latency_ms{path="azure-branch"} 140
+# TYPE hybrid_path_loss_percent gauge
+hybrid_path_loss_percent{path="azure-gcp-primary"} 0
+hybrid_path_loss_percent{path="azure-gcp-secondary"} 100
+hybrid_path_loss_percent{path="azure-branch"} 3
